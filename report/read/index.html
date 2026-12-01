@@ -70,6 +70,12 @@
   #local p{color:#D8CFBE;margin:10px 0 16px}
   .stack{display:grid;gap:10px}
   .tiny{font-size:13px;color:#B9AE9A;margin-top:12px}
+  .lf{display:grid;gap:10px;margin-top:14px}
+  .lf input{min-height:52px;padding:12px 14px;border-radius:2px;border:1px solid rgba(245,239,228,.28);background:rgba(245,239,228,.06);color:#F5EFE4;font:inherit;font-size:16px;width:100%}
+  .lf input::placeholder{color:#B9AE9A}
+  .lf input:focus{outline:2px solid #D9B87C;outline-offset:1px}
+  .lf-msg{font-size:14px;color:#F5EFE4;min-height:1em}
+  .lf-legal{font-size:11px;line-height:1.4;color:#8F8676}
 
   /* ---------- content ---------- */
   .sec{padding:38px 0}
@@ -152,9 +158,18 @@
   <div class="wrap">
     <div class="eyebrow" style="color:#D9B87C">You're local</div>
     <h2 style="margin-top:8px">Show us the room. We'll tell you what to fix first.</h2>
-    <p>Send a photo on WhatsApp, or book a free site visit and a designer walks the space with you.</p>
+    <p>Leave your number and a designer calls you back about a free site visit. No cost, no obligation.</p>
+    <form class="lf" id="lf" novalidate>
+      <input type="text" name="name" placeholder="Your name" autocomplete="name" maxlength="80" aria-label="Your name">
+      <input type="tel" name="phone" placeholder="Phone" autocomplete="tel" maxlength="30" aria-label="Phone" required>
+      <input type="text" name="details" placeholder="Kitchen, bath, condo, whole home?" maxlength="300" aria-label="What are you planning?">
+      <button type="submit" class="btn btn-gold">Request a free site visit</button>
+      <p class="lf-msg" id="lf-msg" role="status" aria-live="polite"></p>
+      <p class="lf-legal">By submitting you agree to receive calls and texts from M5 Studio Miami about your request. Msg &amp; data rates may apply. Reply STOP to opt out.</p>
+    </form>
+    <div class="tiny" style="margin:18px 0 10px">Or reach us directly:</div>
     <div class="stack">
-      <a class="btn btn-gold" data-place="local" href="https://wa.me/17864074441?text=Hi%20M5!%20I%20read%20the%20design%20report.%20My%20home%20is%20in%20">WhatsApp a photo</a>
+      <a class="btn btn-line" data-place="local" href="https://wa.me/17864074441?text=Hi%20M5!%20I%20read%20the%20design%20report.%20My%20home%20is%20in%20">WhatsApp a photo</a>
       <a class="btn btn-line" data-place="local" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3DpeDHSLKXlPG81Q2u2y4Rpirxr2uix3SFKnOh4h7EQvW0V8PwK5oIGP_tlVksozw2PXdw7uUo">Book a free site visit</a>
       <a class="btn btn-line" data-place="local" href="tel:+17868337401">Call (786) 833-7401</a>
     </div>
@@ -276,6 +291,33 @@
   if (pdf) {
     pdf.setAttribute('href', 'https://crm.m5miami.com/report?src=' + (src ? src + '-page' : 'site-page'));
     pdf.addEventListener('click', function () { ev('report_click', { placement: 'report-read-end', src: src || 'site' }); });
+  }
+
+
+  var lf = document.getElementById('lf'), lfMsg = document.getElementById('lf-msg');
+  if (lf) {
+    var sid = (function () { try { if (crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {} return 'x' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10); })();
+    var busy = false;
+    lf.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (busy) return;
+      var name = lf.elements['name'].value.trim(), phone = lf.elements['phone'].value.trim(), details = lf.elements['details'].value.trim();
+      if (phone.replace(/\D/g, '').length < 10) { lfMsg.textContent = 'Please add a phone number with area code.'; lf.elements['phone'].focus(); return; }
+      busy = true; lfMsg.textContent = 'Sending…';
+      var attr = {};
+      try { attr = JSON.parse(localStorage.getItem('m5_attr') || '{}') || {}; } catch (e2) {}
+      if (src) attr.report_src = src;
+      var body = { submission_id: sid, intent: 'lead', name: name, phone: phone, details: 'Report reader, home in Miami-Dade or Broward. ' + details, lang: 'en', service: 'renovation', form_source: 'report-read-local', attribution: attr, page: location.pathname,
+        consent: { text: 'By submitting you agree to receive calls and texts from M5 Studio Miami about your request. Msg & data rates may apply. Reply STOP to opt out.', at: new Date().toISOString(), page: location.pathname } };
+      fetch('https://crm.m5miami.com/api/public/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          busy = false;
+          if (j && j.ok && j.lead_id) { ev('generate_lead', { form: 'report-read-local' }); lf.innerHTML = '<p class="lf-msg">Thank you. A designer from M5 Studio Miami will call you about your site visit.</p>'; }
+          else lfMsg.textContent = 'That did not go through. Please try again or call (786) 833-7401.';
+        })
+        .catch(function () { busy = false; lfMsg.textContent = 'That did not go through. Please try again or call (786) 833-7401.'; });
+    });
   }
 
   var local = document.getElementById('local'), status = document.getElementById('geo-status');
