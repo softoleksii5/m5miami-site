@@ -37,7 +37,7 @@ export const condoEn = {
       <li><strong>Walls.</strong> <a href="/venetian-plaster/">Venetian plaster</a> by our own masters, wherever you want a finish with depth.</li>
       </ul>` },
     { id: 'kitchens', alt: true, label: 'Kitchens', h2: 'Kitchens in a condo', html: `
-      <p>A condo kitchen is shaped by the building before it is shaped by the design: where plumbing and ventilation can run, which walls are shared, and what the association allows. We check what can move first, then design around it.</p>
+      <p>A condo kitchen is shaped by the building before it is shaped by the design: where plumbing and ventilation can run, which walls are shared, and what the association allows. We check what can move first, then design around it. What a building usually allows, from moving the sink to venting the hood, is in our guide to <a href="/guides/miami-condo-kitchen-remodel-rules/">condo kitchen rules in Miami</a>.</p>
       <ul>
       <li><strong>Layout.</strong> Including opening a closed kitchen to the living room where the building allows it.</li>
       <li><strong>Joinery and stone.</strong> Cabinetry, counters and islands, from light oak to black stone.</li>

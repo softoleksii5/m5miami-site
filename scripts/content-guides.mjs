@@ -21,7 +21,7 @@ export const guideCondoEn = {
       <li><strong>The building management.</strong> Management usually runs the practical side: the application form, work schedules, elevator reservations, deposits and access.</li>
       <li><strong>The building department.</strong> Work that touches plumbing, electrical, walls, windows or air conditioning generally needs a permit from the county or city.</li>
       </ul>
-      <p>Requirements differ from one building to the next. Before you plan, ask management for the renovation rules and the application form.</p>` },
+      <p>Requirements differ from one building to the next. Before you plan, ask management for the renovation rules and the application form. Planning a kitchen? See <a href="/guides/miami-condo-kitchen-remodel-rules/">what a Miami condo allows in a kitchen</a>.</p>` },
     { id: 'rules', alt: true, label: '02', h2: 'Typical building rules', html: `
       <p>These are the rules owners meet most often. Treat them as typical, and check your building&#x27;s own rules for the details.</p>
       <ul>
@@ -91,7 +91,7 @@ export const guideCostEn = {
       <tr><td>Full kitchen remodel: cabinetry, stone, appliances</td><td>$40–80K</td></tr>
       <tr><td>High-end custom kitchen with island and joinery</td><td>$100–200K</td></tr>
       </tbody></table></div>
-      <p>The cost of a kitchen follows how much of it moves. A new layout with relocated plumbing and ventilation costs more than the same footprint with new cabinets. Other drivers are the cabinetry and joinery, stone counters and islands, appliances and lighting. Read about <a href="/condo-renovation/#kitchens">condo kitchens</a> and <a href="/home-renovation/#kitchens">house kitchens</a>.</p>` },
+      <p>The cost of a kitchen follows how much of it moves. A new layout with relocated plumbing and ventilation costs more than the same footprint with new cabinets. Other drivers are the cabinetry and joinery, stone counters and islands, appliances and lighting. Read about <a href="/condo-renovation/#kitchens">condo kitchens</a> and <a href="/home-renovation/#kitchens">house kitchens</a>. What the building decides in a condo kitchen is in our <a href="/guides/miami-condo-kitchen-remodel-rules/">condo kitchen rules guide</a>.</p>` },
     { id: 'bathrooms', alt: true, label: 'Bathrooms', h2: 'Bathrooms', html: `
       <div class="tblw"><table class="cmp"><thead><tr><th>Bathroom</th><th>Typical price, Miami 2026</th></tr></thead><tbody>
       <tr><td>Powder room or bathroom refresh</td><td>$8–14K</td></tr>
