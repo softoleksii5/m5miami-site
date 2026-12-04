@@ -41,7 +41,7 @@ export const guideCondoEn = {
       <li><strong>Design and budget.</strong> At M5 this takes roughly 4–6 weeks, from the first consultation to the design, 3D and itemized budget.</li>
       <li><strong>Association approval.</strong> This varies from one association to another, and some boards review applications only at scheduled meetings. Submit early.</li>
       <li><strong>Permits,</strong> where the work needs them. The time depends on the building department.</li>
-      <li><strong>Construction,</strong> per the estimate, within the building&#x27;s work hours.</li>
+      <li><strong>Construction,</strong> per the estimate, within the building&#x27;s work hours. How long each stage usually takes, and what speeds it up, is in our <a href="/guides/condo-renovation-timeline-miami/">condo renovation timeline guide</a>.</li>
       <li><strong>Handover.</strong> Final cleaning, a walkthrough and closing out the deposit with the building.</li>
       </ol>` },
     { id: 'checklist', label: '05', h2: 'Checklist before you sign', html: `
