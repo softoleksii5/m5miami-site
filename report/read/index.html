@@ -15,6 +15,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/cormorant-garamond-latin.woff2" crossorigin>
 <link rel="preload" as="image" href="/media/report/cover_marco.webp">
 <link rel="stylesheet" href="/tokens.css">
+<script>(function(){var o=false;try{o=new URLSearchParams(location.search).get('u')==='1'}catch(e){}try{if(o)localStorage.setItem('m5_report_ok','1');else o=localStorage.getItem('m5_report_ok')==='1'}catch(e){}if(!o)document.documentElement.classList.add('gated')})();</script>
 <script>window.m5flags=function(){var c='',d=false;try{c=document.cookie||''}catch(e){}try{d=localStorage.getItem('m5_consent')==='denied'}catch(e){}return{staff:/(?:^|;\s*)m5_staff=1(?:;|$)/.test(c),denied:d||/(?:^|;\s*)m5_consent=denied(?:;|$)/.test(c)}};window.m5noTrack=function(){var f=m5flags();return f.staff||f.denied};(function(){var f=m5flags();if(f.staff||f.denied){document.documentElement.setAttribute('data-m5-notrack',f.staff?'staff':'consent');return}var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-CYE5Y3L9FN';document.head.appendChild(s)})();</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CYE5Y3L9FN');window.m5track=function(n,p){try{if(window.gtag)gtag('event',n,p||{})}catch(e){}};</script>
 <script type="text/javascript">window.addEventListener('load',function(){if(window.m5noTrack&&m5noTrack())return;setTimeout(function(){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "xpd5kfm31r");},3000)});</script>
@@ -62,6 +63,28 @@
   html[data-geo="no"] [data-geo-btn="no"]{background:#D9B87C;color:#14120F;border-color:#D9B87C}
   .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
   .more{display:block;text-align:center;margin-top:10px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#B9AE9A;text-decoration:none;min-height:24px}
+
+  /* ---------- gate (03.12.2026): where is the home + email, then the report opens ---------- */
+  #gate{display:none;margin-top:14px;border-top:1px solid rgba(244,238,228,.18);padding-top:12px}
+  html.gated #gate{display:block}
+  html.gated .peek,html.gated .more,html.gated #local,html.gated .sec,html.gated #next{display:none}
+  html.gated .hero .shade{background:linear-gradient(180deg,rgba(20,18,15,.55) 0%,rgba(20,18,15,.1) 16%,rgba(20,18,15,.7) 34%,rgba(20,18,15,.96) 52%,#14120F 100%)}
+  #gate .q{margin:0 0 9px;font-size:15px;color:#F4EEE4;font-weight:500}
+  .opts{display:grid;gap:8px}
+  .opt{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:10px 14px;border-radius:2px;border:1px solid rgba(244,238,228,.5);background:transparent;color:#F4EEE4;font:inherit;font-size:15px;text-align:left;cursor:pointer}
+  .opt::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(244,238,228,.7)}
+  .opt[aria-pressed="true"]{border-color:#D9B87C;background:rgba(217,184,124,.14)}
+  .opt[aria-pressed="true"]::before{border-color:#D9B87C;background:radial-gradient(#D9B87C 0 45%,transparent 50%)}
+  #gate input{display:block;width:100%;min-height:52px;margin-top:10px;padding:12px 14px;border-radius:2px;border:1px solid rgba(244,238,228,.5);background:rgba(244,238,228,.06);color:#F4EEE4;font:inherit;font-size:16px}
+  #gate input::placeholder{color:rgba(244,238,228,.6)}
+  #gate .loc{display:none}
+  #gate[data-place="sfl"] .loc{display:block}
+  #gate .hint{margin:8px 0 0;font-size:13px;line-height:1.35;color:#D9B87C}
+  #gate .btn{width:100%;margin-top:12px}
+  .gmsg{margin:8px 0 0;font-size:14px;color:#F0A598;min-height:0}
+  .gtiny{margin:8px 0 0;font-size:12px;line-height:1.4;color:rgba(244,238,228,.62)}
+  .gdone{margin:14px 0 0;font-size:15px;line-height:1.4;color:#D9B87C}
+  .gdone[hidden]{display:none}
 
   /* ---------- local panel (shown after "Yes") ---------- */
   #local{background:#1E1B16;color:#F4EEE4;padding:28px 0 30px}
@@ -141,13 +164,24 @@
         <div class="x"><b aria-hidden="true">✗</b><span>A rug that fits under the coffee table and nothing else.</span></div>
         <div class="v"><b aria-hidden="true">✓</b><span>Size up: front legs of the sofa and the armchairs on the rug.</span></div>
       </div>
-      <div class="geo" id="geo">
-        <p>Is your home in Miami-Dade or Broward?</p>
-        <div class="row">
-          <button type="button" class="btn btn-gold" data-geo-btn="yes" data-place="hero" aria-pressed="false">Yes</button>
-          <button type="button" class="btn btn-line" data-geo-btn="no" data-place="hero" aria-pressed="false">No, just reading</button>
+      <form id="gate" novalidate>
+        <p class="q" id="gq">Where is the home?</p>
+        <div class="opts" role="group" aria-labelledby="gq">
+          <button type="button" class="opt" data-gplace="sfl" aria-pressed="false">South Florida</button>
+          <button type="button" class="opt" data-gplace="us" aria-pressed="false">Elsewhere in the US</button>
+          <button type="button" class="opt" data-gplace="abroad" aria-pressed="false">Outside the US</button>
         </div>
-      </div>
+        <input type="email" name="email" placeholder="Email for your copy" autocomplete="email" inputmode="email" maxlength="160" aria-label="Email" required>
+        <div class="loc">
+          <input type="tel" name="phone" placeholder="Phone (optional)" autocomplete="tel" maxlength="30" aria-label="Phone, optional">
+          <p class="hint">You're local. Leave a number and a designer calls you about a free site visit.</p>
+          <p class="gtiny">By leaving a number you agree to receive calls and texts from M5 Studio Miami about your request. Msg &amp; data rates may apply. Reply STOP to opt out.</p>
+        </div>
+        <button type="submit" class="btn btn-gold">Open the report</button>
+        <p class="gmsg" id="gmsg" role="status" aria-live="polite"></p>
+        <p class="gtiny">We email you the link so you don't lose it.</p>
+      </form>
+      <p class="gdone" id="gdone" hidden>Thank you. A designer from M5 Studio Miami will call you about your site visit.</p>
       <a class="more" href="#mistakes">Keep reading ↓ · 2 min</a>
       <p class="sr" id="geo-status" role="status" aria-live="polite"></p>
     </div>
@@ -321,13 +355,13 @@
   }
 
   var local = document.getElementById('local'), status = document.getElementById('geo-status');
-  var geo = '';
+  var geo = '', phoneGiven = false;
   try { var saved = localStorage.getItem('m5_geo'); if (saved === 'yes' || saved === 'no') geo = saved; } catch (e) {}
   var gbtns = document.querySelectorAll('[data-geo-btn]');
   var apply = function () {
     var root = document.documentElement;
     if (geo) root.setAttribute('data-geo', geo); else root.removeAttribute('data-geo');
-    if (local) local.hidden = geo !== 'yes';
+    if (local) local.hidden = geo !== 'yes' || phoneGiven;
     for (var i = 0; i < gbtns.length; i++) gbtns[i].setAttribute('aria-pressed', gbtns[i].getAttribute('data-geo-btn') === geo ? 'true' : 'false');
   };
   apply();
@@ -353,6 +387,65 @@
   for (var i = 0; i < places.length; i++) (function (a) {
     a.addEventListener('click', function () { ev('report_cta', { placement: a.getAttribute('data-place'), href: (a.getAttribute('href') || '').slice(0, 24) }); });
   })(places[i]);
+
+  // ---------- gate (03.12.2026): where is the home + email -> report opens; phone only for South Florida ----------
+  // Email -> guide card in M5 OS (form_source report-gate) and an email with the link; phone -> second request with intent lead,
+  // M5 OS promotes the same card to a lead for the person on duty. If the CRM is slow or down, the report opens anyway after 6 s.
+  var gate = document.getElementById('gate'), gmsg = document.getElementById('gmsg'), gdone = document.getElementById('gdone');
+  if (gate) {
+    var gplace = '', gbusy = false;
+    var gsid = (function () { try { if (crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {} return 'x' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10); })();
+    var LABEL = { sfl: 'South Florida', us: 'Elsewhere in the US', abroad: 'Outside the US' };
+    var opts = gate.querySelectorAll('[data-gplace]');
+    var pick = function (p) {
+      gplace = p; gate.setAttribute('data-place', p); gmsg.textContent = '';
+      for (var k = 0; k < opts.length; k++) opts[k].setAttribute('aria-pressed', opts[k].getAttribute('data-gplace') === p ? 'true' : 'false');
+    };
+    for (var o = 0; o < opts.length; o++) (function (b) { b.addEventListener('click', function () { pick(b.getAttribute('data-gplace')); }); })(opts[o]);
+    var post = function (body) {
+      return fetch('https://crm.m5miami.com/api/public/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true })
+        .then(function (r) { return r.json(); });
+    };
+    var openReport = function (withPhone) {
+      try { localStorage.setItem('m5_report_ok', '1'); } catch (e) {}
+      phoneGiven = withPhone;
+      geo = gplace === 'sfl' ? 'yes' : 'no';
+      try { localStorage.setItem('m5_geo', geo); } catch (e) {}
+      document.documentElement.classList.remove('gated');
+      apply();
+      if (withPhone) { if (gdone) gdone.hidden = false; return; }
+      var t = gplace === 'sfl' ? local : document.getElementById('mistakes');
+      try { if (t) t.scrollIntoView({ block: 'start' }); } catch (e) {}
+    };
+    gate.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (gbusy) return;
+      var email = gate.elements['email'].value.trim();
+      var phone = gplace === 'sfl' ? gate.elements['phone'].value.trim() : '';
+      if (!gplace) { gmsg.textContent = 'Pick where the home is.'; return; }
+      if (!/^[^\s@,;()"<>]+@[^\s@,;()"<>]+\.[^\s@,;()"<>]{2,}$/.test(email)) { gmsg.textContent = 'Please add a valid email.'; gate.elements['email'].focus(); return; }
+      if (phone && phone.replace(/\D/g, '').length < 10) { gmsg.textContent = 'Add a phone number with area code, or leave it empty.'; gate.elements['phone'].focus(); return; }
+      gbusy = true; gmsg.textContent = 'Opening…';
+      var attr = {};
+      try { attr = JSON.parse(localStorage.getItem('m5_attr') || '{}') || {}; } catch (e2) {}
+      if (src) attr.report_src = src;
+      var base = { email: email, lang: 'en', form_source: 'report-gate', attribution: attr, page: location.pathname };
+      var done = false;
+      var finish = function () { if (done) return; done = true; gbusy = false; gmsg.textContent = ''; openReport(!!phone); };
+      var timer = setTimeout(finish, 6000);
+      post(Object.assign({}, base, { submission_id: gsid + '-g', intent: 'guide', service: 'guide', details: 'Report form · home: ' + LABEL[gplace] }))
+        .then(function () {
+          ev('report_gate', { place: gplace, phone: phone ? 'yes' : 'no' });
+          if (!phone) return;
+          return post(Object.assign({}, base, { submission_id: gsid + '-c', intent: 'lead', name: 'Report reader', phone: phone, service: 'renovation',
+            details: 'Report reader, home in South Florida. Left a phone in the report form: call about a free site visit.',
+            consent: { text: 'By leaving a number you agree to receive calls and texts from M5 Studio Miami about your request. Msg & data rates may apply. Reply STOP to opt out.', at: new Date().toISOString(), page: location.pathname } }))
+            .then(function (j) { if (j && j.ok && j.lead_id) ev('generate_lead', { form: 'report-gate' }); });
+        })
+        .catch(function () {})
+        .then(function () { clearTimeout(timer); finish(); });
+    });
+  }
 })();
 </script>
 </body>
