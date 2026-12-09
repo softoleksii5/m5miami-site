@@ -1,0 +1,68 @@
+/* Примерка отделки на своей стене (09.12.2026). Блок на странице и окно поверх неё. */
+.wp{display:grid;grid-template-columns:1fr auto;gap:clamp(32px,6vw,96px);align-items:center;max-width:1240px;margin:0 auto;padding:4vh 40px 12vh}
+.wp h2{font-size:clamp(40px,4.8vw,72px);line-height:1;font-weight:600;letter-spacing:-.05em;margin-top:14px}
+.wp-t>p{margin-top:18px;max-width:26em;font-size:16.5px;line-height:1.55;color:var(--soft)}
+.wp-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.wp-btns .pill{min-height:52px;cursor:pointer;position:relative}
+.wp-file{position:absolute;width:1px;height:1px;opacity:0}
+.wp-btns .pill:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+.wp-t>p.wp-n{font-size:13px;color:var(--soft);margin-top:16px}
+.wp-ex{--cut:50%;position:relative;width:min(430px,86vw);aspect-ratio:4/5;margin:0}
+.wp-ex img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 52%}
+.wp-ex img.wp-before{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.wp-ex i{position:absolute;top:0;bottom:0;left:var(--cut);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.wp-ex i::after{content:"⟷";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:15px}
+.wp-ex input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+.wp-tag{position:absolute;top:14px;padding:6px 11px;border-radius:8px;font-size:12px;font-weight:600;background:rgba(23,21,18,.8);color:#fff;pointer-events:none}
+.wp-tag.l{left:14px}.wp-tag.r{right:14px;background:var(--gold-l);color:var(--ink)}
+@media(max-width:860px){.wp{grid-template-columns:1fr;padding:2vh 26px 10vh;gap:28px}.wp-ex{width:100%;order:-1}.wp-btns .pill{flex:1 1 100%}}
+
+.wpm{position:fixed;inset:0;z-index:1000;background:rgba(23,21,18,.78);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;overscroll-behavior:contain;padding:20px 12px}
+.wpm[hidden],.wpm [hidden]{display:none!important}
+.wpm-card{position:relative;width:100%;max-width:440px;margin:auto;background:var(--bone);color:var(--ink);border-radius:24px;padding:20px 18px 18px}
+.wpm-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(23,21,18,.07);font-size:16px;cursor:pointer;color:var(--ink);z-index:2}
+.wpm h3{font-size:28px;line-height:1.1;letter-spacing:-.03em;font-weight:600;margin:4px 48px 14px 2px}
+.wpm .pill{width:100%;min-height:52px;cursor:pointer;border:0;text-decoration:none}
+.wpm .pill[disabled]{opacity:.55;cursor:wait}
+.wpm .wpm-line{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.wpm-shot{position:relative;width:fit-content;max-width:100%;margin:0 auto;line-height:0}
+.wpm-shot img{max-width:100%;max-height:50vh;border-radius:16px;cursor:crosshair}
+.wpm-mark{position:absolute;width:38px;height:38px;margin:-19px;border-radius:50%;border:3px solid #fff;background:rgba(217,184,124,.75);box-shadow:0 0 0 6px rgba(217,184,124,.35);pointer-events:none}
+.wpm-lbl{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:16px 2px 8px}
+.wpm-sw{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.wpm-sw button{border:0;background:none;padding:0;font:inherit;font-size:11px;color:var(--soft);cursor:pointer}
+.wpm-sw img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;margin-bottom:4px;border:2px solid transparent}
+.wpm-sw [aria-checked="true"]{color:var(--ink);font-weight:600}
+.wpm-sw [aria-checked="true"] img{border-color:var(--bone);box-shadow:0 0 0 2px var(--gold-d)}
+.wpm-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.wpm-seg button{border:2px solid var(--line);border-radius:12px;background:var(--card);padding:8px 0;font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:var(--ink)}
+.wpm-seg small{display:block;font-weight:400;font-size:11.5px;color:var(--soft)}
+.wpm-seg [aria-checked="true"]{border-color:var(--gold-d)}
+.wpm-wait{text-align:center;padding:26px 0 18px}
+.wpm-wait h3{margin:0 0 4px}
+.wpm-wait p{color:var(--soft);font-size:14px}
+.wpm-spin{width:52px;height:52px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--gold-d);margin:0 auto 16px;animation:wpm-r 1s linear infinite}
+@keyframes wpm-r{to{transform:rotate(360deg)}}
+.wpm-form{background:var(--card);border-radius:18px;padding:18px 14px 14px;display:grid;gap:9px}
+.wpm-form b{font-size:19px;letter-spacing:-.02em}
+.wpm-form>span{font-size:13.5px;color:var(--soft);margin:-6px 0 4px}
+.wpm-form input{height:50px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;font-size:16px;background:#fff;color:var(--ink);width:100%}
+.wpm-form input.wpm-hp{position:absolute;left:-9999px}
+.wpm-form small,.wpm-small{font-size:11.5px;line-height:1.45;color:var(--soft);text-align:center;display:block}
+.wpm-err{color:#9b2c1d;font-size:13.5px}
+.wpm-res{position:relative;line-height:0;width:fit-content;max-width:100%;margin:36px auto 0}
+.wpm-res>img{max-width:100%;max-height:52vh;border-radius:16px}
+.wpm-res figure{position:absolute;left:10px;bottom:10px;width:26%;margin:0;border:2px solid #fff;border-radius:10px;overflow:hidden}
+.wpm-res figure img{width:100%}
+.wpm-res span{position:absolute;left:8px;top:8px;background:var(--gold-l);color:var(--ink);border-radius:7px;padding:5px 9px;font-size:11.5px;font-weight:600;line-height:1.2}
+.wpm-res figure span{left:4px;top:4px;background:rgba(23,21,18,.8);color:#fff;font-size:9.5px;padding:2px 5px}
+.wpm-price{margin:14px 2px 0}
+.wpm-price span{display:block;font-size:13px;color:var(--soft)}
+.wpm-price b{display:block;font-size:38px;letter-spacing:-.04em;line-height:1.15}
+.wpm-min{background:var(--sand);border-radius:12px;padding:10px 13px;font-size:13px;line-height:1.4;margin-top:10px}
+.wpm-visit{margin-top:14px}
+.wpm-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 10px}
+.wpm-msg{text-align:center;padding:30px 4px 6px}
+.wpm-msg h3{margin:0 0 8px}
+.wpm-msg p{color:var(--soft);margin-bottom:18px}
+@media(prefers-reduced-motion:reduce){.wpm-spin{animation-duration:2.5s}}
