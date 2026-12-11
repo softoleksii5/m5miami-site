@@ -98,7 +98,7 @@ export const guideCostEn = {
       <tr><td>Full bathroom remodel</td><td>$18–35K</td></tr>
       <tr><td>Luxury primary bathroom</td><td>$38–70K</td></tr>
       </tbody></table></div>
-      <p>Bathrooms are small rooms with a lot of detail: layout, waterproofing, stone or tile, fixtures and lighting. Plaster is an option too, since Venetian plaster and marmorino work in wet areas with a protective sealer. See <a href="/condo-renovation/#bathrooms">condo bathrooms</a> and <a href="/home-renovation/#bathrooms">house bathrooms</a>.</p>` },
+      <p>Bathrooms are small rooms with a lot of detail: layout, waterproofing, stone or tile, fixtures and lighting. Plaster is an option too, since Venetian plaster and marmorino work in wet areas with a protective sealer. See <a href="/condo-renovation/#bathrooms">condo bathrooms</a> and <a href="/home-renovation/#bathrooms">house bathrooms</a>. What the building decides in a condo bathroom is in our <a href="/guides/bathroom-remodel-miami-condo/">condo bathroom remodel guide</a>.</p>` },
     { id: 'design', label: 'Design fees', h2: 'Design fees', html: `
       <div class="tblw"><table class="cmp"><thead><tr><th>Interior design</th><th>Typical fee, Miami 2026</th></tr></thead><tbody>
       <tr><td>Full interior design: layouts, finishes, lighting, drawings</td><td>$8–12 per sq ft</td></tr>
