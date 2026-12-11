@@ -81,7 +81,7 @@ export const guideCostEn = {
       <p>A typical full renovation project with M5 is $200–250K. What moves a project within and beyond that figure:</p>
       <ul>
       <li><strong>Size and scope.</strong> How many rooms, and how much changes: finishes only, or layouts, kitchens and bathrooms too.</li>
-      <li><strong>The building.</strong> In a condo, building rules, approvals and work hours shape the schedule. In a house, structure, roof and openings matter more. See <a href="/condo-renovation/">condo and apartment renovation</a> and <a href="/home-renovation/">full home renovation</a>.</li>
+      <li><strong>The building.</strong> In a condo, building rules, approvals and work hours shape the schedule. In a house, structure, roof and openings matter more. Selling soon? Read <a href="/guides/renovate-before-selling-miami/">what is worth renovating before a sale</a>. See <a href="/condo-renovation/">condo and apartment renovation</a> and <a href="/home-renovation/">full home renovation</a>.</li>
       <li><strong>Finish level.</strong> Stone, joinery, plaster and fixtures vary widely in price.</li>
       <li><strong>Condition.</strong> Wiring, plumbing and moisture behind the walls can change the plan once opened.</li>
       </ul>` },
