@@ -57,7 +57,7 @@
       '<div data-step="pick"><h3>Tap your wall</h3>' +
         '<div class="wpm-shot"><img data-photo alt="Your photo"><span class="wpm-mark" hidden></span></div>' +
         '<div class="wpm-lbl">Finish</div><div class="wpm-sw" role="radiogroup" aria-label="Finish">' +
-          FINISHES.map(function (f) { return '<button type="button" role="radio" data-finish="' + f.k + '"><img src="/media/wall/' + f.k + '.jpg" alt="">' + f.n + '</button>'; }).join('') +
+          FINISHES.map(function (f) { return '<button type="button" role="radio" data-finish="' + f.k + '"><img src="/media/wall/' + f.k + '.webp" alt="">' + f.n + '</button>'; }).join('') +
         '</div><div class="wpm-lbl">Wall size</div><div class="wpm-seg" role="radiogroup" aria-label="Wall size">' +
           SIZES.map(function (s) { return '<button type="button" role="radio" data-size="' + s.k + '">' + s.n + '<small>' + s.t + '</small></button>'; }).join('') +
         '</div><button type="button" class="pill pill-dark" data-go>Show my wall</button></div>' +
@@ -179,8 +179,8 @@
       return st.mark ? jpeg(img, 1280, st.mark) : null;
     }).then(function (marked) {
       var fd = new FormData();
-      fd.append('photo', st.photo, 'photo.jpg');
-      if (marked) fd.append('mark', marked, 'mark.jpg');
+      fd.append('photo', st.photo, 'photo.webp');
+      if (marked) fd.append('mark', marked, 'mark.webp');
       fd.append('finish', st.finish);
       fd.append('size', st.size);
       return fetch(API, { method: 'POST', body: fd }).then(function (r) { return r.json(); });
