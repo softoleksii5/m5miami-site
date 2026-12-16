@@ -108,7 +108,7 @@ export const homeEn = {
       <ul>
       <li><strong>Humidity and salt air.</strong> Humidity, salt air and hurricane code decide which finishes survive. Mineral plaster is breathable, washable and repairable, and natural stone handles humidity well.</li>
       <li><strong>Hurricane-rated openings.</strong> In Miami-Dade, every opening needs approved impact protection, so windows and doors are a code decision and a design decision at once.</li>
-      <li><strong>Older houses.</strong> Wiring, plumbing and moisture can hide behind walls. We look at the condition during the site visit, and anything that changes the plan goes through a change order you approve first. Weighing an older house against a new one? See <a href="/guides/new-townhouse-vs-resale-south-florida/">new townhouse or resale home</a>.</li>
+      <li><strong>Older houses.</strong> Wiring, plumbing and moisture can hide behind walls. We look at the condition during the site visit, and anything that changes the plan goes through a change order you approve first. Weighing an older house against a new one? See <a href="/guides/new-townhouse-vs-resale-south-florida/">new townhouse or resale home</a>. Buying new from a small developer? See <a href="/guides/buy-new-construction-boutique-developer/">what to check before the deposit</a>.</li>
       </ul>` },
     { id: 'stages', label: 'Stages and timeline', h2: 'Stages and timeline', html: `
       <ol>
@@ -129,7 +129,7 @@ export const homeEn = {
       <li>A 1-year written warranty on every project.</li>
       </ul>` },
     { id: 'interiors', label: 'Interiors by M5', h2: 'Interiors by M5', html: `
-      <p>Real, completed villa projects by the M5 team, photographed after handover. Own a lot and wondering whether it fits two new homes? See <a href="/guides/two-homes-one-lot-fort-lauderdale/">two homes on one lot</a>. Curious how a new home goes from lot to sale? See <a href="/guides/how-new-home-development-works-florida/">the six steps of a new home</a>. Looking at an apartment instead? See our <a href="/projects/penthouse-raised-ceilings-renovation.html">penthouse renovation with raised ceilings</a>.</p>
+      <p>Real, completed villa projects by the M5 team, photographed after handover. Own a lot and wondering whether it fits two new homes? See <a href="/guides/two-homes-one-lot-fort-lauderdale/">two homes on one lot</a>. Curious how a new home goes from lot to sale? See <a href="/guides/how-new-home-development-works-florida/">the six steps of a new home</a>. Buying one from a small developer? See <a href="/guides/buy-new-construction-boutique-developer/">what to check before the deposit</a>. Looking at an apartment instead? See our <a href="/projects/penthouse-raised-ceilings-renovation.html">penthouse renovation with raised ceilings</a>.</p>
       ${villaCards('en')}
       <div class="figs">${fig('/img/svc/home_kitchen_1.jpg', 1600, 1067, 'Open white kitchen with a floating stair and large glass doors', 'Interiors by M5 · kitchen')}${fig('/img/svc/home_bath_1.jpg', 1600, 1067, 'Bathroom with a freestanding tub behind a glass partition', 'Interiors by M5 · bathroom')}${fig('/img/svc/home_living_1.jpg', 1600, 1067, 'Living room with oak panelling, a white sofa and a long dining area', 'Interiors by M5 · living room')}${fig('/img/svc/home_living_2.jpg', 1600, 1067, 'Double-height living room with a plastered spiral stair and a black sofa', 'Interiors by M5 · living room')}</div>` },
     { id: 'where', alt: true, label: 'Where we work', h2: 'Where we work', html: `
