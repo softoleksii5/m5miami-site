@@ -116,7 +116,7 @@ export const homeEs = {
       <li>Garantía escrita de 1 año en cada proyecto.</li>
       </ul>` },
     { id: 'interiors', label: 'Interiors by M5', h2: 'Interiors by M5', html: `
-      <p>Proyectos reales y terminados de villas del equipo de M5, fotografiados después de la entrega. ¿Tiene un terreno y se pregunta si caben dos viviendas nuevas? Vea <a href="/es/guides/two-homes-one-lot-fort-lauderdale/">dos casas en un terreno</a>. ¿Busca un apartamento? Vea nuestra <a href="/projects/penthouse-raised-ceilings-renovation.html">remodelación de penthouse con techos elevados</a>.</p>
+      <p>Proyectos reales y terminados de villas del equipo de M5, fotografiados después de la entrega. ¿Tiene un terreno y se pregunta si caben dos viviendas nuevas? Vea <a href="/es/guides/two-homes-one-lot-fort-lauderdale/">dos casas en un terreno</a>. ¿Cómo pasa una vivienda nueva de terreno vacío a la venta? Vea <a href="/es/guides/how-new-home-development-works-florida/">los seis pasos</a>. ¿Busca un apartamento? Vea nuestra <a href="/projects/penthouse-raised-ceilings-renovation.html">remodelación de penthouse con techos elevados</a>.</p>
       ${villaCards('es')}` },
     { id: 'where', alt: true, label: 'Dónde trabajamos', h2: 'Dónde trabajamos', html: `
       <p>Remodelamos casas en Miami-Dade, Broward y Palm Beach, incluidas zonas como Coral Gables, Pinecrest, Coconut Grove, Fort Lauderdale y Boca Raton. Vea las <a href="/south-florida/" hreflang="en" lang="en">zonas de servicio (EN)</a>. ¿Vive en un condominio? Lea sobre la <a href="/es/condo-renovation/">remodelación de condominios y apartamentos</a>.</p>` },
