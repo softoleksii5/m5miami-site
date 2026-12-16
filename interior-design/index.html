@@ -133,6 +133,31 @@
 </style>
 <script defer src="/analytics.js"></script>
 <script defer src="/lead.js"></script>
+<style id="vis-css">
+  .vis-hero{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-top:44px;height:clamp(300px,38vw,520px)}
+  .vis-hero figure{margin:0;overflow:hidden;background:#cdbfa6}
+  .vis-hero img{width:100%;height:100%;object-fit:cover}
+  @media(max-width:760px){.vis-hero{grid-template-columns:1fr 1fr;gap:8px;height:auto;margin-top:32px}.vis-hero figure{aspect-ratio:4/5}.vis-hero figure:first-child{grid-column:1/-1;aspect-ratio:3/2}}
+  .vis-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:clamp(32px,5vw,72px);align-items:center}
+  .vis-split.rev .vis-fig{order:-1}
+  .vis-fig{margin:0}
+  .vis-ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#cdbfa6}
+  .vis-fig.tall .vis-ph{aspect-ratio:4/5}
+  .vis-fig.sq .vis-ph{aspect-ratio:1/1}
+  .vis-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .vis-fig figcaption{margin-top:10px;font-size:13px;color:var(--soft)}
+  @media(max-width:900px){.vis-split{grid-template-columns:1fr;gap:28px}.vis-split.rev .vis-fig{order:0}}
+  .vis-duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .vis-duo .vis-ph{aspect-ratio:4/5}
+  .vis-badge,.ba-badge{position:absolute;top:12px;z-index:3;font-family:var(--font-label);font-weight:var(--fw-medium);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;padding:6px 10px;background:rgba(20,18,15,.72);color:var(--bone);pointer-events:none}
+  .vis-badge{left:12px}.vis-badge.g{background:var(--gold-d)}
+  .ba-slider{position:relative;aspect-ratio:3/2;overflow:hidden;cursor:ew-resize;touch-action:pan-y;background:#cfc4b0;--pos:50%}
+  .ba-slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none;user-select:none}
+  .ba-slider .ba-before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+  .ba-line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+  .ba-knob{position:absolute;top:50%;left:var(--pos);transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 5px 16px rgba(0,0,0,.28);pointer-events:none;font-size:15px;letter-spacing:-1px}
+  .ba-badge.b{left:12px}.ba-badge.a{right:12px;background:var(--gold-d)}
+</style>
 </head>
 <body>
 <header>
@@ -157,35 +182,36 @@
     <p class="lede">M5 is an interior design studio. We draw the rooms, show them in 3D, choose the materials and coordinate the work, so the home you approved is the home you get.</p>
     <div class="ctas"><a class="btn btn-ink" href="/#contact">Book a free site visit</a><a class="btn btn-line" href="#interiors">See our work</a></div>
     <div class="meta">Design only, or design with renovation</div>
+    <div class="vis-hero"><figure><img src="/img/p/residence-500/07-bedroom-mural-arch-t.webp" srcset="/img/p/residence-500/07-bedroom-mural-arch-t.webp 900w, /img/p/residence-500/07-bedroom-mural-arch.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" width="900" height="600" alt="Bedroom with a hand-drawn tree mural inside a lit arch over the bed" fetchpriority="high" decoding="async"></figure><figure><img src="/img/svc/vis/design-vanity-arch-t.webp" srcset="/img/svc/vis/design-vanity-arch-t.webp 600w, /img/svc/vis/design-vanity-arch.webp 1333w" sizes="(max-width:760px) 50vw, 25vw" width="600" height="900" alt="Vanity in blue-green stone under an arch, with an oval backlit mirror" decoding="async"></figure><figure><img src="/img/svc/vis/design-blue-chair-t.webp" srcset="/img/svc/vis/design-blue-chair-t.webp 600w, /img/svc/vis/design-blue-chair.webp 1333w" sizes="(max-width:760px) 50vw, 25vw" width="600" height="899" alt="Blue velvet armchair and a ficus by an arched window with sheer curtains" decoding="async"></figure></div>
   </div>
 </section>
 
-<section class="sec" id="includes"><div class="wrap"><div class="label">What is included</div><h2>What the design service includes</h2><div class="prose">
+<section class="sec" id="includes"><div class="wrap"><div class="vis-split"><div class="vis-txt"><div class="label">What is included</div><h2>What the design service includes</h2><div class="prose">
       <ul>
       <li><strong>Concept.</strong> Several directions to choose the style, the layout logic and the budget frame.</li>
       <li><strong>Layouts and space planning.</strong> Rooms you can build, with drawings a contractor can price.</li>
       <li><strong>3D visualization.</strong> Photoreal views, so you see the result before anything is built.</li>
       <li><strong>Materials and lighting.</strong> Specifications for finishes, stone, joinery and lighting, including <a href="/venetian-plaster/">Venetian plaster</a> walls.</li>
       <li><strong>Furniture and documentation.</strong> Furniture selection (FF&amp;E) and the documents the project needs.</li>
-      </ul></div></div></section>
+      </ul></div></div><figure class="vis-fig"><div class="vis-ph"><img src="/img/p/residence-500/11-lounge-lit-arch-t.webp" srcset="/img/p/residence-500/11-lounge-lit-arch-t.webp 900w, /img/p/residence-500/11-lounge-lit-arch.webp 2000w" sizes="(max-width:900px) 100vw, 42vw" width="900" height="601" alt="Lounge with lit arched shelving, a white sofa and full-height oak wardrobes" loading="lazy" decoding="async"></div><figcaption>Interiors by M5 · lounge</figcaption></figure></div></div></section>
 <section class="sec alt" id="options"><div class="wrap"><div class="label">Two ways to work</div><h2>Design only, or design with renovation</h2><div class="prose">
       <div class="facts"><div><b>Design only</b><span>Take the design as a stand-alone service, for a full home or a single room, and carry it out with your own team.</span></div><div><b>Design with renovation</b><span>We coordinate the work too: one plan, one budget, one schedule, with construction by licensed &amp; insured Florida contractor partners.</span></div><div><b>Plaster on top</b><span>Walls in Venetian plaster, marmorino or mineral plaster, applied by our own masters.</span></div></div>
       <p>For full projects, see <a href="/condo-renovation/">condo and apartment renovation</a> and <a href="/home-renovation/">full home renovation</a>.</p></div></div></section>
-<section class="sec" id="process"><div class="wrap"><div class="label">How a project runs</div><h2>How a design project runs</h2><div class="prose">
+<section class="sec" id="process"><div class="wrap"><div class="vis-split rev"><div class="vis-txt"><div class="label">How a project runs</div><h2>How a design project runs</h2><div class="prose">
       <ol>
       <li><strong>Consultation and needs</strong> (about a week). We meet at your space, discuss goals and budget.</li>
       <li><strong>Concept</strong> (about 1–2 weeks). Several directions to choose from.</li>
       <li><strong>Design and 3D</strong> (about 2–3 weeks). Layouts, photoreal 3D, materials and an itemized budget, so you sign knowing exactly what you get.</li>
       </ol>
-      <p>From there you either take the design with you, or we coordinate the work to handover.</p></div></div></section>
+      <p>From there you either take the design with you, or we coordinate the work to handover.</p></div></div><figure class="vis-fig"><div class="vis-duo"><div class="vis-ph"><img src="/img/svc/vis/design-3d-living-t.webp" srcset="/img/svc/vis/design-3d-living-t.webp 600w, /img/svc/vis/design-3d-living.webp 1024w" sizes="(max-width:900px) 50vw, 21vw" width="600" height="750" alt="3D design of a dark living room with a stone TV wall and a round dining table" loading="lazy" decoding="async"><span class="vis-badge">3D design</span></div><div class="vis-ph"><img src="/img/svc/vis/design-built-living-t.webp" srcset="/img/svc/vis/design-built-living-t.webp 600w, /img/svc/vis/design-built-living.webp 1025w" sizes="(max-width:900px) 50vw, 21vw" width="600" height="899" alt="The finished living room with the stone TV wall, a round table and a dark stone island" loading="lazy" decoding="async"><span class="vis-badge g">Built</span></div></div><figcaption>The 3D design and the finished room</figcaption></figure></div></div></section>
 <section class="sec alt" id="interiors"><div class="wrap"><div class="label">Interiors by M5</div><h2>Interiors by M5</h2><div class="prose">
       <p>Real, completed villas and apartments designed by the M5 team, photographed after handover.</p>
       <div class="grid"><a class="card" href="/projects/villa-white-courtyard-spiral-stair.html"><img src="/img/w_villa-spiral-t.webp" width="2000" height="1333" alt="Double-height living room with a sculpted white spiral stair" loading="lazy" decoding="async"><span class="tag">VILLA</span><div class="cap"><h3>White courtyard villa</h3><div class="m"><span>3 BEDROOMS</span><span>COURTYARD POOL</span></div><span class="go">View project &#8594;</span></div></a><a class="card" href="/projects/villa-grey-marble-walnut.html"><img src="/img/w_villa-living-t.webp" width="2000" height="1333" alt="Double-height living room with a white sectional and a grey marble stair" loading="lazy" decoding="async"><span class="tag">VILLA</span><div class="cap"><h3>Grey marble &amp; walnut villa</h3><div class="m"><span>1,378 SQ FT</span><span>2 BEDROOMS</span></div><span class="go">View project &#8594;</span></div></a><a class="card" href="/projects/apartment-oak-stone-open-plan.html"><img src="/img/w_apt-living-t.webp" width="2000" height="1405" alt="Open-plan living room with a stone kitchen island" loading="lazy" decoding="async"><span class="tag">APARTMENT</span><div class="cap"><h3>Oak &amp; stone apartment</h3><div class="m"><span>904 SQ FT</span><span>5 MONTHS</span></div><span class="go">View project &#8594;</span></div></a></div>
       <div class="figs"><figure><img src="/img/svc/design_living_1.webp" width="1600" height="1066" alt="Open-plan living room with a stone-fronted kitchen and a round stone table" loading="lazy" decoding="async"><figcaption>Interiors by M5 · living room</figcaption></figure><figure><img src="/img/svc/design_bedroom_1.webp" width="1600" height="1066" alt="Bedroom with a plastered feature wall, oak panelling and an upholstered bed" loading="lazy" decoding="async"><figcaption>Interiors by M5 · bedroom</figcaption></figure><figure><img src="/img/svc/design_living_2.webp" width="1600" height="1067" alt="Living room with a pale sofa, two organic stone coffee tables and oak storage" loading="lazy" decoding="async"><figcaption>Interiors by M5 · living room</figcaption></figure><figure><img src="/img/svc/design_dining_1.webp" width="1600" height="1066" alt="Dining nook with a built-in bench, a walnut table and an abstract painting" loading="lazy" decoding="async"><figcaption>Interiors by M5 · dining</figcaption></figure></div>
       <div class="rel"><a class="btn btn-line" href="/work/">See all our work</a></div></div></div></section>
-<section class="sec" id="record"><div class="wrap"><div class="label">Track record</div><h2>The team's track record</h2><div class="prose">
+<section class="sec" id="record"><div class="wrap"><div class="vis-split"><div class="vis-txt"><div class="label">Track record</div><h2>The team's track record</h2><div class="prose">
       <p>200+ villas and homes delivered worldwide. Now in Miami, the same team and the same system, with our own Venetian plaster studio.</p>
-      <p>Looking for ideas first? Read the <a href="/miami-home-design-report-2026/">Miami home design report 2026</a>.</p></div></div></section>
+      <p>Looking for ideas first? Read the <a href="/miami-home-design-report-2026/">Miami home design report 2026</a>.</p></div></div><figure class="vis-fig"><div class="vis-ph"><img src="/img/p/residence-500/12-tv-room-t.webp" srcset="/img/p/residence-500/12-tv-room-t.webp 900w, /img/p/residence-500/12-tv-room.webp 2000w" sizes="(max-width:900px) 100vw, 42vw" width="900" height="600" alt="TV room with a terracotta sofa, a round bouclé chair and stone side tables" loading="lazy" decoding="async"></div><figcaption>Interiors by M5 · TV room</figcaption></figure></div></div></section>
 <section class="sec lf" id="request"><div class="wrap"><div class="label">Free site visit</div><h2>Tell us about your space</h2><p class="lf-sub">Name, phone and a line about the project. We reply within one business hour (9am–6pm ET).</p>
   <form class="lf-form" data-service="design" data-source="page:/interior-design/" data-lang="en" onsubmit="return m5InlineSubmit(event)">
     <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">

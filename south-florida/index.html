@@ -133,6 +133,31 @@
 </style>
 <script defer src="/analytics.js"></script>
 <script defer src="/lead.js"></script>
+<style id="vis-css">
+  .vis-hero{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-top:44px;height:clamp(300px,38vw,520px)}
+  .vis-hero figure{margin:0;overflow:hidden;background:#cdbfa6}
+  .vis-hero img{width:100%;height:100%;object-fit:cover}
+  @media(max-width:760px){.vis-hero{grid-template-columns:1fr 1fr;gap:8px;height:auto;margin-top:32px}.vis-hero figure{aspect-ratio:4/5}.vis-hero figure:first-child{grid-column:1/-1;aspect-ratio:3/2}}
+  .vis-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:clamp(32px,5vw,72px);align-items:center}
+  .vis-split.rev .vis-fig{order:-1}
+  .vis-fig{margin:0}
+  .vis-ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#cdbfa6}
+  .vis-fig.tall .vis-ph{aspect-ratio:4/5}
+  .vis-fig.sq .vis-ph{aspect-ratio:1/1}
+  .vis-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .vis-fig figcaption{margin-top:10px;font-size:13px;color:var(--soft)}
+  @media(max-width:900px){.vis-split{grid-template-columns:1fr;gap:28px}.vis-split.rev .vis-fig{order:0}}
+  .vis-duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .vis-duo .vis-ph{aspect-ratio:4/5}
+  .vis-badge,.ba-badge{position:absolute;top:12px;z-index:3;font-family:var(--font-label);font-weight:var(--fw-medium);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;padding:6px 10px;background:rgba(20,18,15,.72);color:var(--bone);pointer-events:none}
+  .vis-badge{left:12px}.vis-badge.g{background:var(--gold-d)}
+  .ba-slider{position:relative;aspect-ratio:3/2;overflow:hidden;cursor:ew-resize;touch-action:pan-y;background:#cfc4b0;--pos:50%}
+  .ba-slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none;user-select:none}
+  .ba-slider .ba-before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+  .ba-line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+  .ba-knob{position:absolute;top:50%;left:var(--pos);transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 5px 16px rgba(0,0,0,.28);pointer-events:none;font-size:15px;letter-spacing:-1px}
+  .ba-badge.b{left:12px}.ba-badge.a{right:12px;background:var(--gold-d)}
+</style>
 </head>
 <body>
 <header>
@@ -157,6 +182,7 @@
     <p class="lede">We work in Miami-Dade first, and in Broward and Palm Beach counties too. The services are the same everywhere: renovation, Venetian plaster and interior design.</p>
     <div class="ctas"><a class="btn btn-ink" href="/#contact">Book a free site visit</a><a class="btn btn-line" href="https://wa.me/17864074441">WhatsApp us</a></div>
     <div class="meta">Miami-Dade · Broward · Palm Beach</div>
+    <div class="vis-hero"><figure><img src="/img/svc/vis/sf-living-fireplace-t.webp" srcset="/img/svc/vis/sf-living-fireplace-t.webp 900w, /img/svc/vis/sf-living-fireplace.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" width="900" height="600" alt="Living room with a green-tile fireplace wall, a white sofa and a sculptural stair" fetchpriority="high" decoding="async"></figure><figure><img src="/img/svc/vis/sf-arch-bedroom-t.webp" srcset="/img/svc/vis/sf-arch-bedroom-t.webp 600w, /img/svc/vis/sf-arch-bedroom.webp 1333w" sizes="(max-width:760px) 50vw, 25vw" width="600" height="900" alt="Bedroom seen through an arched doorway" decoding="async"></figure><figure><img src="/img/svc/vis/sf-arch-hall-t.webp" srcset="/img/svc/vis/sf-arch-hall-t.webp 600w, /img/svc/vis/sf-arch-hall.webp 1333w" sizes="(max-width:760px) 50vw, 25vw" width="600" height="900" alt="Arched opening to a hallway with a chequered stone floor" decoding="async"></figure></div>
   </div>
 </section>
 
@@ -169,12 +195,12 @@
 <section class="sec" id="palm-beach"><div class="wrap"><div class="label">03</div><h2>Palm Beach County</h2><div class="prose">
       <p>In Palm Beach County we work in Boca Raton, Delray Beach, Palm Beach and nearby areas.</p>
       <p>Palm Beach County is the farthest area we serve from Miami, so we agree the visit time with you in advance, and it helps if you send photos and plans on WhatsApp before we arrive. The project then runs the same way as everywhere else, with weekly photo updates through handover.</p></div></div></section>
-<section class="sec alt" id="how"><div class="wrap"><div class="label">How we work</div><h2>How we work outside Miami-Dade</h2><div class="prose">
+<section class="sec alt" id="how"><div class="wrap"><div class="vis-split rev"><div class="vis-txt"><div class="label">How we work</div><h2>How we work outside Miami-Dade</h2><div class="prose">
       <ul>
       <li><strong>Site visits by appointment.</strong> A free site visit, then an itemized estimate 48 hours later.</li>
       <li><strong>Weekly photo updates</strong> through handover, wherever the project is.</li>
       <li><strong>The same model.</strong> M5 designs and coordinates; construction is built with licensed &amp; insured Florida contractor partners under their own permit and contract.</li>
-      </ul></div></div></section>
+      </ul></div></div><figure class="vis-fig"><div class="vis-ph"><img src="/img/svc/vis/sf-living-wood-wall-t.webp" srcset="/img/svc/vis/sf-living-wood-wall-t.webp 900w, /img/svc/vis/sf-living-wood-wall.webp 2000w" sizes="(max-width:900px) 100vw, 42vw" width="900" height="600" alt="Double-height room with an oak-panelled wall, a dining table and a white sofa" loading="lazy" decoding="async"></div><figcaption>Interiors by M5 · living room</figcaption></figure></div></div></section>
 <section class="sec" id="services"><div class="wrap"><div class="label">Services</div><h2>Services available in every area</h2><div class="prose">
       <ul>
       <li><a href="/condo-renovation/">Condo and apartment renovation</a></li>

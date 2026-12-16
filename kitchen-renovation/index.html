@@ -308,6 +308,31 @@
 </style>
 <script defer src="/analytics.js"></script>
 <script defer src="/lead.js"></script>
+<style id="vis-css">
+  .vis-hero{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-top:44px;height:clamp(300px,38vw,520px)}
+  .vis-hero figure{margin:0;overflow:hidden;background:#cdbfa6}
+  .vis-hero img{width:100%;height:100%;object-fit:cover}
+  @media(max-width:760px){.vis-hero{grid-template-columns:1fr 1fr;gap:8px;height:auto;margin-top:32px}.vis-hero figure{aspect-ratio:4/5}.vis-hero figure:first-child{grid-column:1/-1;aspect-ratio:3/2}}
+  .vis-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:clamp(32px,5vw,72px);align-items:center}
+  .vis-split.rev .vis-fig{order:-1}
+  .vis-fig{margin:0}
+  .vis-ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#cdbfa6}
+  .vis-fig.tall .vis-ph{aspect-ratio:4/5}
+  .vis-fig.sq .vis-ph{aspect-ratio:1/1}
+  .vis-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .vis-fig figcaption{margin-top:10px;font-size:13px;color:var(--soft)}
+  @media(max-width:900px){.vis-split{grid-template-columns:1fr;gap:28px}.vis-split.rev .vis-fig{order:0}}
+  .vis-duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .vis-duo .vis-ph{aspect-ratio:4/5}
+  .vis-badge,.ba-badge{position:absolute;top:12px;z-index:3;font-family:var(--font-label);font-weight:var(--fw-medium);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;padding:6px 10px;background:rgba(20,18,15,.72);color:var(--bone);pointer-events:none}
+  .vis-badge{left:12px}.vis-badge.g{background:var(--gold-d)}
+  .ba-slider{position:relative;aspect-ratio:3/2;overflow:hidden;cursor:ew-resize;touch-action:pan-y;background:#cfc4b0;--pos:50%}
+  .ba-slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none;user-select:none}
+  .ba-slider .ba-before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+  .ba-line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+  .ba-knob{position:absolute;top:50%;left:var(--pos);transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 5px 16px rgba(0,0,0,.28);pointer-events:none;font-size:15px;letter-spacing:-1px}
+  .ba-badge.b{left:12px}.ba-badge.a{right:12px;background:var(--gold-d)}
+</style>
 </head>
 <body>
 <header>
@@ -332,13 +357,14 @@
     <p class="lede">We design the layout, the joinery and the lighting as one plan, then coordinate the work and check it on site. Condo approvals and building paperwork are handled by us, and construction is built with licensed &amp; insured Florida contractor partners.</p>
     <div class="ctas"><a class="btn btn-ink" href="#request">Book a free site visit</a><a class="btn btn-line" href="#gallery">See our kitchens</a></div>
     <div class="meta">Kitchens from $15K · itemized estimate 48 hours after the visit</div>
+    <div class="vis-hero"><figure><img src="/img/p/residence-500/05-marble-kitchen-t.webp" srcset="/img/p/residence-500/05-marble-kitchen-t.webp 900w, /img/p/residence-500/05-marble-kitchen.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" width="900" height="600" alt="Kitchen with a burgundy-veined marble backsplash and oak cabinets" fetchpriority="high" decoding="async"></figure><figure><img src="/img/p/residence-500/06-brass-tap-marble-t.webp" srcset="/img/p/residence-500/06-brass-tap-marble-t.webp 600w, /img/p/residence-500/06-brass-tap-marble.webp 1333w" sizes="(max-width:760px) 50vw, 25vw" width="600" height="900" alt="Brushed brass tap over an undermount sink in a veined marble counter" decoding="async"></figure><figure><img src="/img/svc/vis/kitchen-lit-shelves-t.webp" srcset="/img/svc/vis/kitchen-lit-shelves-t.webp 600w, /img/svc/vis/kitchen-lit-shelves.webp 1333w" sizes="(max-width:760px) 50vw, 25vw" width="600" height="900" alt="Lit kitchen shelves in an arched niche above a veined marble counter" decoding="async"></figure></div>
   </div>
 </section>
 
-<section class="sec" id="answer"><div class="wrap"><div class="label">In short</div><h2>Kitchen renovation in Miami, in short</h2><div class="prose">
+<section class="sec" id="answer"><div class="wrap"><div class="vis-split"><div class="vis-txt"><div class="label">In short</div><h2>Kitchen renovation in Miami, in short</h2><div class="prose">
 <p><strong>The short answer.</strong> A kitchen remodel in Miami is priced by how much of the kitchen moves. A refresh (new fronts, counters, backsplash, lighting) is the smallest job. A full remodel changes cabinetry, stone and appliances. Moving plumbing or ventilation, or opening a wall, makes it larger. On site, a refresh typically takes 2&ndash;4 weeks and a full remodel 6&ndash;10 weeks. In a condo the association must usually approve the plans before work starts. You get an itemized estimate 48 hours after a free site visit.</p>
 <p><small>Last reviewed: November 2026.</small></p>
-</div></div></section>
+</div></div><figure class="vis-fig tall"><div class="vis-ph"><img src="/img/svc/vis/kitchen-range-hood-t.webp" srcset="/img/svc/vis/kitchen-range-hood-t.webp 600w, /img/svc/vis/kitchen-range-hood.webp 1333w" sizes="(max-width:900px) 100vw, 42vw" width="600" height="900" alt="Built-in oven and cooktop under a brass hood, with a veined marble backsplash" loading="lazy" decoding="async"></div><figcaption>Interiors by M5 · kitchen</figcaption></figure></div></div></section>
 <section class="sec alt" id="gallery"><div class="wrap"><div class="label">Our work</div><h2>Kitchens by M5</h2>
 <p class="lf-sub" style="margin-bottom:14px">Real, completed projects by the M5 team, photographed after handover.</p>
 <div class="kgal"><figure><img src="/img/p/apartment-oak-stone-open-plan/02-kitchen-island-t.webp" width="900" height="720" alt="Kitchen with a waterfall stone island and walnut cabinets" loading="lazy" decoding="async"><figcaption>Stone island, walnut cabinets</figcaption></figure><figure><img src="/img/p/apartment-one-bedroom-black-stone/02-kitchen-sofa-t.webp" width="900" height="600" alt="Dark kitchen with a black veined stone island and linear ceiling lights" loading="lazy" decoding="async"><figcaption>Black stone, dark wood, linear light</figcaption></figure><figure><img src="/img/p/apartment-light-oak-three-bedroom/01-kitchen-island-t.webp" width="900" height="600" alt="Open light oak kitchen with a long island and round dining table" loading="lazy" decoding="async"><figcaption>Light oak, opened to the dining area</figcaption></figure><figure><img src="/img/p/villa-double-height-rooftop-pool/04-kitchen-t.webp" width="900" height="600" alt="Walnut kitchen with a marble island and lit glass cabinets" loading="lazy" decoding="async"><figcaption>Marble island, lit glass cabinets</figcaption></figure><figure><img src="/img/p/villa-grey-marble-walnut/02-kitchen-stone-island-t.webp" width="900" height="600" alt="Long kitchen with a grey marble island beside a double-height living room" loading="lazy" decoding="async"><figcaption>Stone island in an open living room</figcaption></figure><figure><img src="/img/svc/home_kitchen_1.webp" width="1600" height="1067" alt="Long white kitchen run with black worktop and glass doors to a garden" loading="lazy" decoding="async"><figcaption>White joinery, black worktop</figcaption></figure><figure><img src="/img/p/villa-white-courtyard-spiral-stair/04-dining-kitchen-t.webp" width="900" height="750" alt="Kitchen and dining table with pendant lights" loading="lazy" decoding="async"><figcaption>Kitchen and dining as one room</figcaption></figure><figure><img src="/img/p/penthouse-raised-ceilings-renovation/03-kitchen-island-t.webp" width="900" height="1350" alt="Penthouse kitchen with pale stone island, wood panelling and track lights" loading="lazy" decoding="async"><figcaption>Custom wood panelling, pale stone</figcaption></figure><figure><img src="/img/p/apartment-light-oak-three-bedroom/02-kitchen-window-t.webp" width="900" height="1350" alt="U-shaped oak kitchen under a window with herringbone floor" loading="lazy" decoding="async"><figcaption>A working run under the window</figcaption></figure></div></div></section>
@@ -380,19 +406,19 @@
 </ul>
 <p>The full list of building rules is in our guide to <a href="/guides/miami-condo-renovation/">condo renovation rules in Miami</a>. For a whole apartment, see <a href="/condo-renovation/">condo and apartment renovation</a>.</p>
 </div></div></section>
-<section class="sec" id="process"><div class="wrap"><div class="label">Process</div><h2>How it works, in five steps</h2><div class="prose"><ol>
+<section class="sec" id="process"><div class="wrap"><div class="vis-split rev"><div class="vis-txt"><div class="label">Process</div><h2>How it works, in five steps</h2><div class="prose"><ol>
 <li><strong>Site visit</strong> (about a week). We measure, look at what is behind the walls and agree what you want.</li>
 <li><strong>Concept</strong> (about 1&ndash;2 weeks). Two or three directions for layout and style.</li>
 <li><strong>Design, 3D and budget</strong> (about 2&ndash;3 weeks). Layout, 3D, materials and the itemized budget.</li>
 <li><strong>Approvals and construction.</strong> Building paperwork first, then the work per the estimate, with weekly photo updates and milestone payments.</li>
-<li><strong>Handover.</strong> Final cleaning, a walkthrough, a punch-list and a 1-year written warranty.</li></ol></div></div></section>
+<li><strong>Handover.</strong> Final cleaning, a walkthrough, a punch-list and a 1-year written warranty.</li></ol></div></div><figure class="vis-fig"><div class="ba-slider" data-ba tabindex="0" role="group" aria-label="Before and after: drag or use the arrow keys to compare"><img class="ba-after" src="/img/ba_kitchen_after.webp" width="2000" height="1333" alt="Kitchen after full renovation" loading="lazy" decoding="async"><img class="ba-before" src="/img/ba_kitchen_before.webp" width="1086" height="724" alt="Kitchen during renovation, before" loading="lazy" decoding="async"><span class="ba-badge b">Before</span><span class="ba-badge a">After</span><div class="ba-line"></div><div class="ba-knob" aria-hidden="true">‹ ›</div></div><figcaption>Before and after · drag to compare</figcaption></figure></div></div></section>
 
-<section class="sec alt" id="why"><div class="wrap"><div class="label">Why M5</div><h2>Why M5</h2><div class="prose"><ul class="why">
+<section class="sec alt" id="why"><div class="wrap"><div class="vis-split"><div class="vis-txt"><div class="label">Why M5</div><h2>Why M5</h2><div class="prose"><ul class="why">
 <li><strong>Design comes first.</strong> You see the kitchen in 3D, with prices, before anything is demolished.</li>
 <li><strong>One team, one schedule.</strong> Design, joinery, coordination and on-site checks sit with the same people.</li>
 <li><strong>Building rules are our job.</strong> Board paperwork, the COI for your building, elevator bookings and the noise-hour plan.</li>
 <li><strong>Your budget is protected.</strong> Itemized estimate before the contract, change orders you sign first, lien releases from every subcontractor, insurance certificates on request.</li>
-<li><strong>Built with insured partners.</strong> Construction is built with licensed &amp; insured Florida contractor partners, who pull the permits.</li></ul></div></div></section>
+<li><strong>Built with insured partners.</strong> Construction is built with licensed &amp; insured Florida contractor partners, who pull the permits.</li></ul></div></div><figure class="vis-fig tall"><div class="vis-ph"><img src="/img/svc/vis/kitchen-bar-nook-t.webp" srcset="/img/svc/vis/kitchen-bar-nook-t.webp 600w, /img/svc/vis/kitchen-bar-nook.webp 1333w" sizes="(max-width:900px) 100vw, 42vw" width="600" height="900" alt="Coffee and wine nook with fluted oak fronts, a stone backsplash and lit shelves" loading="lazy" decoding="async"></div><figcaption>Interiors by M5 · coffee nook</figcaption></figure></div></div></section>
 
 <section class="sec lf" id="request"><div class="wrap"><div class="label">Free site visit</div><h2>Tell us about your kitchen</h2><p class="lf-sub">Name, phone and a line about the project. We reply within one business hour (9am&ndash;6pm ET).</p>
   <form class="lf-form" data-service="renovation" data-source="page:/kitchen-renovation/" data-lang="en" onsubmit="return m5InlineSubmit(event)">
@@ -433,6 +459,9 @@
 <a class="wa" href="https://wa.me/17864074441" aria-label="WhatsApp" onclick="if(window.m5track)m5track('whatsapp_click')"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4.2.5.7 1.9.8 2 .1.1.1.3 0 .5s-.2.3-.3.5l-.5.6c-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg></a>
 <script>
 (function(){var btn=document.querySelector('.menu-btn'),nav=document.getElementById('mnav');if(!btn||!nav)return;function set(open){btn.setAttribute('aria-expanded',open?'true':'false');nav.hidden=!open;document.body.classList.toggle('menu-open',open);document.body.style.overflow=open?'hidden':''}btn.addEventListener('click',function(){set(nav.hidden)});nav.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!nav.hidden)set(false)});matchMedia('(min-width:901px)').addEventListener('change',function(m){if(m.matches&&!nav.hidden)set(false)})})();
+</script>
+<script>
+(function(){document.querySelectorAll('[data-ba]').forEach(function(s){var drag=false;function put(p){s.style.setProperty('--pos',Math.max(3,Math.min(97,p))+'%')}function at(x){var r=s.getBoundingClientRect();put((x-r.left)/r.width*100)}s.addEventListener('pointerdown',function(e){drag=true;try{s.setPointerCapture(e.pointerId)}catch(_){}at(e.clientX)});s.addEventListener('pointermove',function(e){if(drag)at(e.clientX)});['pointerup','pointercancel'].forEach(function(n){s.addEventListener(n,function(){drag=false})});s.addEventListener('keydown',function(e){var c=parseFloat(s.style.getPropertyValue('--pos'))||50;if(e.key==='ArrowLeft'){put(c-5);e.preventDefault()}if(e.key==='ArrowRight'){put(c+5);e.preventDefault()}})})})();
 </script>
 </body>
 </html>
