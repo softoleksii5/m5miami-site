@@ -1522,12 +1522,13 @@ var QZICON={
  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5.5h4V20"/></svg>',
  design:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6.5 16.5 15.8 7.2a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7l-9.3 9.3-4.2 1.2 1.2-4.2Z"/></svg>',
  plaster:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="13" height="5" rx="1.2"/><path d="M16.5 6.5h3a1 1 0 0 1 1 1V10a1 1 0 0 1-1 1h-7.5a1 1 0 0 0-1 1v2"/><rect x="9.75" y="14" width="2.5" height="6" rx=".8"/></svg>',
- build:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16"/><rect x="6" y="11" width="5" height="10"/><rect x="13" y="14" width="5" height="7"/><path d="M8.5 11V5.5l9-1.5V7"/></svg>'
+ build:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16"/><rect x="6" y="11" width="5" height="10"/><rect x="13" y="14" width="5" height="7"/><path d="M8.5 11V5.5l9-1.5V7"/></svg>',
+ codev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 20h19"/><path d="M2.5 12.5 7.5 8l5 4.5"/><path d="M4 11.2V20"/><path d="M11 11.2V20"/><path d="M11.5 9.2 16.5 4.7l5 4.5"/><path d="M20 7.9V20"/><path d="M15.2 20v-4.5h2.6V20"/></svg>'
 };
 var QZ_EP='https://formsubmit.co/ajax/fa2b356d28577b1742e22a611a7e847a';
 var QZL={
- en:{err:'Your request has not been confirmed yet — please try again or message us on WhatsApp.',types:[['home','Full renovation','apartment or house, full scope',145],['design','Design + renovation','concept, 3D and coordination',151],['plaster','Venetian plaster','walls & feature surfaces',18],['build','New home / villa','ground-up, with licensed contractor partners',390]],
-  q1:'What are we pricing?',q2:'Approximate area?',q2p:'For plaster — approx. wall area',sqft:'SQ FT',
+ en:{err:'Your request has not been confirmed yet — please try again or message us on WhatsApp.',types:[['home','Full renovation','apartment or house, full scope',145],['design','Design + renovation','concept, 3D and coordination',151],['plaster','Venetian plaster','walls & feature surfaces',18],['build','New home / villa','ground-up, with licensed contractor partners',390],['codev','Co-development','partner with M5 on a new home project',0]],
+  q1:'What are we pricing?',cdQ:'Where do we send the co-development presentation?',cdNote:'Leave your contacts: our manager will get in touch and send you the presentation.',cdGo:'Request the presentation →',cdOkT:'Request received',cdOk:'Thank you. Our manager will contact you and send the co-development presentation.',q2:'Approximate area?',q2p:'For plaster — approx. wall area',sqft:'SQ FT',
   q3:'Finish level?',levels:[['Standard','quality materials, clean design',1],['Premium','custom joinery, higher-end finishes',1.35],['Luxury','signature materials, full custom',1.7]],
   q4:'When do you want to start?',times:['As soon as possible','In 1–3 months','In 3–6 months','Just exploring'],
   q5:'Where do we send your price range?',name:'Your name',phone:'Phone / WhatsApp',email:'Email (optional)',
@@ -1535,8 +1536,8 @@ var QZL={
   resT:'Your price range',resSub:'Itemized estimate 48 hours after our visit. The visit is free: we come to you, measure and confirm the numbers.',
   resBook:'Book my free site visit',resWa:'Discuss in WhatsApp',
   auto:'Thanks for checking your price range with M5! Your range is below. Next step: a free site visit. We measure, and you get an itemized estimate 48 hours after our visit. Reply to this email or WhatsApp us: https://wa.me/17864074441 — M5 Interior Design Studio, Miami'},
- es:{err:'Su solicitud aún no se ha confirmado. Inténtelo de nuevo o escríbanos por WhatsApp.',types:[['home','Remodelación integral','apartamento o casa, alcance completo',145],['design','Diseño + remodelación','concepto, 3D y coordinación',151],['plaster','Estuco veneciano','paredes y superficies destacadas',18],['build','Casa nueva / villa','desde cero, con contratistas asociados con licencia y seguro',390]],
-  q1:'¿Qué vamos a presupuestar?',q2:'¿Área aproximada?',q2p:'Para estuco: área aproximada de paredes',sqft:'PIES²',
+ es:{err:'Su solicitud aún no se ha confirmado. Inténtelo de nuevo o escríbanos por WhatsApp.',types:[['home','Remodelación integral','apartamento o casa, alcance completo',145],['design','Diseño + remodelación','concepto, 3D y coordinación',151],['plaster','Estuco veneciano','paredes y superficies destacadas',18],['build','Casa nueva / villa','desde cero, con contratistas asociados con licencia y seguro',390],['codev','Co-desarrollo','asóciese con M5 en un proyecto de casa nueva',0]],
+  q1:'¿Qué vamos a presupuestar?',cdQ:'¿Dónde enviamos la presentación de co-desarrollo?',cdNote:'Deje sus datos: nuestro gerente le contactará y le enviará la presentación.',cdGo:'Solicitar la presentación →',cdOkT:'Solicitud recibida',cdOk:'Gracias. Nuestro gerente le contactará y le enviará la presentación de co-desarrollo.',q2:'¿Área aproximada?',q2p:'Para estuco: área aproximada de paredes',sqft:'PIES²',
   q3:'¿Nivel de acabados?',levels:[['Estándar','materiales de calidad, diseño limpio',1],['Premium','carpintería a medida, mejores acabados',1.35],['Lujo','materiales exclusivos, todo a medida',1.7]],
   q4:'¿Cuándo quiere empezar?',times:['Lo antes posible','En 1–3 meses','En 3–6 meses','Solo explorando'],
   q5:'¿Dónde enviamos su rango de precios?',name:'Su nombre',phone:'Teléfono / WhatsApp',email:'Correo electrónico (opcional)',
@@ -1544,8 +1545,8 @@ var QZL={
   resT:'Su rango de precios',resSub:'Presupuesto detallado 48 horas después de nuestra visita. La visita es gratuita: vamos, medimos y confirmamos los números.',
   resBook:'Agendar visita gratuita',resWa:'Hablar por WhatsApp',
   auto:'¡Gracias por consultar su rango de precios con M5! Su rango está abajo. Siguiente paso: una visita gratuita a domicilio. Medimos y usted recibe un presupuesto detallado 48 horas después de nuestra visita. Responda a este correo o escríbanos por WhatsApp: https://wa.me/17864074441 — M5 Interior Design Studio, Miami'},
- uk:{err:'Заявку ще не підтверджено — спробуйте ще раз або напишіть у WhatsApp.',types:[['home','Повний ремонт','квартира чи будинок, повний обсяг',145],['design','Дизайн + ремонт','концепція, 3D і координація',151],['plaster','Венеційська штукатурка','стіни та акцентні поверхні',18],['build','Новий будинок / вілла','з нуля, з ліцензованими підрядниками',390]],
-  q1:'Що рахуємо?',q2:'Приблизна площа?',q2p:'Для штукатурки — приблизна площа стін',sqft:'SQ FT',
+ uk:{err:'Заявку ще не підтверджено — спробуйте ще раз або напишіть у WhatsApp.',types:[['home','Повний ремонт','квартира чи будинок, повний обсяг',145],['design','Дизайн + ремонт','концепція, 3D і координація',151],['plaster','Венеційська штукатурка','стіни та акцентні поверхні',18],['build','Новий будинок / вілла','з нуля, з ліцензованими підрядниками',390],['codev','Спільний девелопмент','партнерство з M5 у проєкті нового будинку',0]],
+  q1:'Що рахуємо?',cdQ:'Куди надіслати презентацію спільного девелопменту?',cdNote:'Залиште контакти: менеджер звʼяжеться з вами та надішле презентацію.',cdGo:'Отримати презентацію →',cdOkT:'Заявку отримано',cdOk:'Дякуємо. Менеджер звʼяжеться з вами та надішле презентацію спільного девелопменту.',q2:'Приблизна площа?',q2p:'Для штукатурки — приблизна площа стін',sqft:'SQ FT',
   q3:'Рівень оздоблення?',levels:[['Стандарт','якісні матеріали, чистий дизайн',1],['Преміум','меблі на замовлення, кращі матеріали',1.35],['Люкс','ексклюзивні матеріали, повний кастом',1.7]],
   q4:'Коли плануєте почати?',times:['Якнайшвидше','Через 1–3 місяці','Через 3–6 місяців','Поки що придивляюсь'],
   q5:'Куди надіслати вилку цін?',name:"Ваше ім'я",phone:'Телефон / WhatsApp',email:'Email (необовʼязково)',
@@ -1553,8 +1554,8 @@ var QZL={
   resT:'Ваша вилка цін',resSub:'Деталізований кошторис — за 48 годин після нашого візиту. Візит безкоштовний: приїдемо, заміряємо й підтвердимо цифри.',
   resBook:'Записатись на безкоштовний замір',resWa:'Обговорити у WhatsApp',
   auto:'Дякуємо, що дізналися вилку цін у M5! Ваша вилка нижче. Наступний крок — безкоштовний виїзд: ми заміряємо, і ви отримаєте деталізований кошторис за 48 годин після нашого візиту. Відповідайте на цей лист або пишіть у WhatsApp: https://wa.me/17864074441 — M5 Interior Design Studio, Miami'},
- ru:{err:'Заявка пока не подтверждена — попробуйте ещё раз или напишите в WhatsApp.',types:[['home','Полный ремонт','квартира или дом, полный объём',145],['design','Дизайн + ремонт','концепция, 3D и координация',151],['plaster','Венецианская штукатурка','стены и акцентные поверхности',18],['build','Новый дом / вилла','с нуля, с лицензированными подрядчиками',390]],
-  q1:'Что считаем?',q2:'Примерная площадь?',q2p:'Для штукатурки — примерная площадь стен',sqft:'SQ FT',
+ ru:{err:'Заявка пока не подтверждена — попробуйте ещё раз или напишите в WhatsApp.',types:[['home','Полный ремонт','квартира или дом, полный объём',145],['design','Дизайн + ремонт','концепция, 3D и координация',151],['plaster','Венецианская штукатурка','стены и акцентные поверхности',18],['build','Новый дом / вилла','с нуля, с лицензированными подрядчиками',390],['codev','Со-девелопмент','партнёрство с M5 в проекте нового дома',0]],
+  q1:'Что считаем?',cdQ:'Куда отправить презентацию со-девелопмента?',cdNote:'Оставьте контакты: менеджер свяжется с вами и пришлёт презентацию.',cdGo:'Получить презентацию →',cdOkT:'Заявка принята',cdOk:'Спасибо. Менеджер свяжется с вами и пришлёт презентацию со-девелопмента.',q2:'Примерная площадь?',q2p:'Для штукатурки — примерная площадь стен',sqft:'SQ FT',
   q3:'Уровень отделки?',levels:[['Стандарт','качественные материалы, чистый дизайн',1],['Премиум','мебель на заказ, отделка выше классом',1.35],['Люкс','эксклюзивные материалы, полный кастом',1.7]],
   q4:'Когда хотите начать?',times:['Как можно скорее','Через 1–3 месяца','Через 3–6 месяцев','Пока просто смотрю'],
   q5:'Куда отправить вилку цен?',name:'Ваше имя',phone:'Телефон / WhatsApp',email:'Email (по желанию)',
@@ -1576,10 +1577,24 @@ function qzCalc(){var t=QZL[qzLang()],rate=qz.type[3],mult=qz.level[2];
   if(rate===18){ lo=Math.max(lo,10000); hi=Math.max(hi,13000); } // венецианская штукатурка: минимальный проект $10K
   return [lo,hi];}
 function qzFmt(n){return '$'+n.toLocaleString('en-US');}
+/* Co-development (16.12.2026): не расчёт цены, а заявка — менеджер связывается и присылает презентацию */
+function qzPick(i){qz.type=QZL[qzLang()].types[i];var cd=qz.type[0]==='codev';qz.step=cd?'cd':2;if(cd&&window.m5track)m5track('codev_open',{placement:qz.src||''});qzRender();}
+var QZ_CD_SID=null;
+function qzCodevSubmit(e){e.preventDefault();var t=QZL[qzLang()],go=document.getElementById('qzGo'),errEl=document.getElementById('qzErr');
+  go.disabled=true;go.style.opacity='.6';if(errEl)errEl.style.display='none';
+  var src='co-development:quiz:'+(qz.src||'');QZ_CD_SID=QZ_CD_SID||m5uuid();
+  m5lead({submission_id:QZ_CD_SID,intent:'lead',name:document.getElementById('qzName').value.trim(),phone:document.getElementById('qzPhone').value.trim(),email:document.getElementById('qzEmail').value.trim(),
+    service:'Co-development',details:'Co-development request from the price range window. Asked for the presentation: manager to contact and send it.',lang:qzLang(),form_source:src}).then(function(res){
+    go.disabled=false;go.style.opacity='';
+    if(!res.ok){if(errEl){errEl.textContent=t.err;errEl.style.display='block';}if(window.m5track)m5track('lead_submit_failed',{status:res.status,placement:src});return;}
+    QZ_CD_SID=null;
+    if(window.m5track){m5track('lead_submit',{placement:src});if(res.created)m5track('lead_submit_confirmed',{lead_id:res.lead_id,placement:src});}
+    qz.step='cdok';qzRender();});
+  return false;}
 function qzRender(){var t=QZL[qzLang()],b=document.getElementById('qzBody'),h='';
-  document.getElementById('qzFill').style.width=(qz.step*16.6)+'%';
+  document.getElementById('qzFill').style.width=(qz.step==='cd'?50:qz.step==='cdok'?100:qz.step*16.6)+'%';
   if(qz.step===1){h='<div class="qz-q">'+t.q1+'</div><div class="qz-opts">'+t.types.map(function(x,i){
-    return '<button class="qz-opt" onclick="qz.type=QZL[qzLang()].types['+i+'];qz.step=2;qzRender()"><span class="ic">'+(QZICON[x[0]]||x[0])+'</span><span>'+x[1]+'<small>'+x[2]+'</small></span></button>';}).join('')+'</div>';}
+    return '<button class="qz-opt" onclick="qzPick('+i+')"><span class="ic">'+(QZICON[x[0]]||x[0])+'</span><span>'+x[1]+'<small>'+x[2]+'</small></span></button>';}).join('')+'</div>';}
   else if(qz.step===2){h='<div class="qz-q">'+t.q2+'</div>'+(qz.type&&qz.type[3]===18?'<div class="qz-note" style="margin-bottom:10px">'+t.q2p+'</div>':'')+
     '<div class="qz-sqft"><span id="qzSq">'+qz.sqft.toLocaleString()+'</span> <i>'+t.sqft+'</i></div>'+
     '<div class="qz-slider"><input type="range" class="qzr" min="200" max="6000" step="50" value="'+qz.sqft+'" oninput="qz.sqft=+this.value;document.getElementById(\'qzSq\').textContent=qz.sqft.toLocaleString()"></div>'+
@@ -1604,6 +1619,15 @@ function qzRender(){var t=QZL[qzLang()],b=document.getElementById('qzBody'),h=''
     '<div class="qz-cta"><a class="btn btn-ink" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3DpeDHSLKXlPG81Q2u2y4Rpirxr2uix3SFKnOh4h7EQvW0V8PwK5oIGP_tlVksozw2PXdw7uUo" onclick="if(window.m5track)m5track(\'booking_click\')">'+t.resBook+'</a>'+
     '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/17864074441?text='+encodeURIComponent('Hi M5! My price range: '+qz.type[1]+', '+qz.sqft+' sq ft, '+qz.level[0]+' → '+qzFmt(r[0])+'–'+qzFmt(r[1])+'. Let\'s talk!')+'">'+t.resWa+'</a></div>'+
     '</div>';}
+  else if(qz.step==='cd'){h='<div class="qz-q">'+t.cdQ+'</div><div class="qz-note" style="margin-bottom:10px">'+t.cdNote+'</div><form class="qz-form" onsubmit="return qzCodevSubmit(event)">'+'<div id="qzErr" style="display:none;font-size:13px;color:#b3261e"></div>'+
+    '<input type="text" id="qzName" placeholder="'+t.name+'" required>'+
+    '<input type="tel" id="qzPhone" placeholder="'+t.phone+'" required>'+
+    '<input type="email" id="qzEmail" placeholder="'+t.email+'">'+
+    '<div class="qz-nav"><button type="button" class="qz-back" onclick="qz.step=1;qzRender()">'+t.back+'</button>'+
+    '<button class="btn btn-ink" type="submit" id="qzGo">'+t.cdGo+'</button></div>'+
+    '<div class="qz-note">'+m5cons(qzLang())+'</div></form>';}
+  else if(qz.step==='cdok'){h='<div class="qz-result"><div class="label2">'+t.cdOkT+'</div><div class="qz-sub">'+t.cdOk+'</div>'+
+    '<div class="qz-cta"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/17864074441?text='+encodeURIComponent('Hi M5! I would like the co-development presentation.')+'">'+t.resWa+'</a></div></div>';}
   b.innerHTML=h;}
 var QZ_SID=null;
 function qzSubmit(e){e.preventDefault();var t=QZL[qzLang()],r=qzCalc();
