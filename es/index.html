@@ -66,8 +66,8 @@ window.m5hook=function(p){try{if(!window.M5_HOOK||M5_HOOK.indexOf('http')!==0)re
 
 <link rel="preload" as="font" type="font/woff2" href="/fonts/cormorant-garamond-latin.woff2" crossorigin>
 <link rel="stylesheet" href="/tokens.css">
-<link rel="preload" as="image" href="/img/hero_wall.webp" media="(min-width:681px)">
-<link rel="preload" as="image" type="image/avif" imagesrcset="/img/m/hero_plaster_828.avif 828w, /img/m/hero_plaster_1170.avif 1170w" imagesizes="100vw" media="(max-width:680px)" fetchpriority="high">
+<link rel="preload" as="image" href="/img/dev/hero_home_d.webp" media="(min-width:1001px)">
+<link rel="preload" as="image" href="/img/dev/hero_home_m.webp" media="(max-width:680px)" fetchpriority="high">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -694,22 +694,124 @@ header,.h-cta,.qz,.xi,.qz-opt,.qz-opt .ic,.qz-form input,.xi-form input,#ldPlan,
 </div>
 
 
-<section class="hero">
-  <div class="hero-img" id="heroImg"><picture class="hero-pic"><source media="(min-width:681px)" srcset="/img/px.gif"><source type="image/avif" srcset="/img/m/hero_plaster_828.avif 828w, /img/m/hero_plaster_1170.avif 1170w" sizes="100vw"><img src="/img/m/hero_plaster_828.webp" srcset="/img/m/hero_plaster_828.webp 828w, /img/m/hero_plaster_1170.webp 1170w" sizes="100vw" width="828" height="1484" alt="Hand-applied ivory Venetian plaster wall in a Miami living room at golden hour" fetchpriority="high" decoding="async"></picture></div>
-  <video class="hero-vid" id="heroVid" muted loop playsinline preload="none" aria-hidden="true"></video>
-  <div class="hero-shade"></div>
+<style>
+/* Первый экран под девелопмент (16.12.2026) и полоса «Наши услуги» */
+.hero.hd{min-height:100vh;min-height:100svh;overflow:hidden;background:#15130f}
+.hd .hd-bg{position:absolute;inset:0;z-index:0}
+.hd .hd-bg img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+.hd .hd-bg::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(62% 56% at 50% 54%,rgba(15,13,10,.66) 0%,rgba(15,13,10,.5) 55%,rgba(15,13,10,.22) 100%),
+  linear-gradient(180deg,rgba(15,13,10,.62) 0%,rgba(15,13,10,.12) 26%,rgba(15,13,10,.3) 62%,rgba(15,13,10,.95) 100%)}
+.hd .hero-badge{display:block;margin-bottom:var(--space-5)}
+.hd h1{max-width:11.5em;text-shadow:0 2px 30px rgba(0,0,0,.45)}
+.hd .hero-sub{max-width:37em;margin:var(--space-5) auto var(--space-6);text-shadow:0 1px 18px rgba(0,0,0,.55)}
+.hd-steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;width:100%;max-width:900px;margin:var(--space-7) auto 0;padding:0;text-align:left}
+.hd-steps li{position:relative;padding-top:13px;border-top:1px solid rgba(244,238,228,.3)}
+.hd-steps li::before{content:"";position:absolute;left:0;top:-1px;width:34px;height:1px;background:#D9B87C}
+.hd-steps i{font:500 10px/1 var(--font-label,var(--sans));font-style:normal;letter-spacing:.16em;color:#D9B87C;margin-right:9px}
+.hd-steps b{font:500 12px/1.3 var(--sans);letter-spacing:.17em;text-transform:uppercase;color:#F4EEE4}
+.hd-steps span{display:block;margin-top:7px;font:400 13px/1.4 var(--sans);color:#CFC5B2}
+.hd-cap{position:absolute;right:26px;bottom:118px;z-index:2;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,238,228,.8);text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.hd .hero-strip{margin-top:var(--space-7)}
+@media(min-width:1001px){
+  .hd .hd-bg img{width:118%;max-width:none}
+  .hd .hd-bg::after{background:
+    linear-gradient(90deg,rgba(15,13,10,.93) 0%,rgba(15,13,10,.84) 32%,rgba(15,13,10,.52) 52%,rgba(15,13,10,.14) 74%,rgba(15,13,10,0) 92%),
+    linear-gradient(180deg,rgba(15,13,10,.5) 0%,rgba(15,13,10,0) 22%,rgba(15,13,10,0) 56%,rgba(15,13,10,.82) 84%,rgba(15,13,10,.97) 100%)}
+  .hd>.wrap{align-items:flex-start;text-align:left}
+  .hd h1{max-width:none;margin-left:0;margin-right:0;font-size:clamp(42px,1.2rem + 3vw,62px)}
+  .hd .hero-sub{max-width:30em;margin-left:0;margin-right:0}
+  .hd .hero-ctas{justify-content:flex-start}
+  .hd-steps{max-width:none;margin:var(--space-6) 0 0;gap:26px}
+  .hd>.wrap{padding-top:calc(var(--header-h,64px) + 36px);padding-bottom:var(--space-6)}
+  .hd .hero-strip{margin-top:0}
+}
+@media(min-width:1001px) and (max-height:880px){
+  .hd h1{font-size:clamp(40px,1rem + 2.6vw,54px)}
+  .hd .hero-badge{margin-bottom:var(--space-4)}
+  .hd .hero-sub{font-size:17px;max-width:34em;margin:var(--space-4) 0 var(--space-5)}
+  .hd .hero-ctas .btn{padding-top:15px;padding-bottom:15px}
+  .hd-steps{margin-top:var(--space-5)}
+  .hd .hero-strip .wrap{padding-top:16px;padding-bottom:18px}
+}
+@media(min-width:1001px) and (max-height:730px){
+  .hd h1{font-size:44px}
+  .hd>.wrap{padding-top:calc(var(--header-h,64px) + 26px);padding-bottom:var(--space-5)}
+  .hd .hero-sub{font-size:16px;max-width:38em}
+  .hd-steps span{display:none}
+  .hd-cap{bottom:auto;top:96px}
+}
+@media(max-width:1000px){.hd-cap{bottom:auto;top:96px}}
+@media(max-width:680px){
+  .hd .hd-bg img{object-position:50% 30%}
+  .hd-br{display:none}
+  .hd .hd-bg::after{background:linear-gradient(180deg,rgba(15,13,10,.5) 0%,rgba(15,13,10,.05) 20%,rgba(15,13,10,.5) 44%,rgba(15,13,10,.9) 62%,rgba(15,13,10,.98) 100%)}
+  .hd .hero-badge{font-size:9.5px;letter-spacing:.2em;margin-bottom:var(--space-3)}
+  .hd h1{font-size:clamp(30px,8.4vw,36px)}
+  .hd .hero-sub{font-size:14px;line-height:1.45;margin:var(--space-3) auto var(--space-5)}
+  .hd-steps{grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:var(--space-5);max-width:340px}
+  .hd-steps li{padding-top:9px;white-space:nowrap}
+  .hd-steps b{font-size:10px;letter-spacing:.13em}
+  .hd-steps span{display:none}
+  .hd-cap{top:84px;right:16px;font-size:8.5px;padding:5px 9px;border-radius:999px;background:rgba(20,18,15,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+}
+@media(max-width:380px){.hd .hero-link{display:inline-flex}.hd h1{font-size:29px}}
+@media(max-width:680px) and (max-height:700px){
+  .hd .hd-bg::after{background:linear-gradient(180deg,rgba(15,13,10,.5) 0%,rgba(15,13,10,.58) 22%,rgba(15,13,10,.86) 55%,rgba(15,13,10,.98) 100%)}
+  .hd .hero-badge{display:none}
+  .hd .hero-sub{font-size:13.5px}
+}
+.svl{padding:var(--space-8) 0;scroll-margin-top:70px}
+.svl-box{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.6fr);gap:var(--space-8);align-items:start}
+.svl h2{font-size:clamp(28px,1rem + 1.7vw,40px);line-height:1.1;margin-top:14px;max-width:9em}
+.svl-list{list-style:none;margin:0;padding:0;border-top:1px solid rgba(26,23,18,.2)}
+.svl-list a{display:grid;grid-template-columns:44px minmax(0,1.2fr) minmax(0,1fr) 22px;align-items:baseline;gap:14px;padding:17px 4px;border-bottom:1px solid rgba(26,23,18,.2);color:inherit;transition:background .2s,padding .2s}
+.svl-list a:hover{background:rgba(255,255,255,.4);padding-left:12px;padding-right:12px}
+.svl-list i{font:500 11px/1 var(--mono);font-style:normal;letter-spacing:.14em;color:var(--gold-d)}
+.svl-list b{font:500 clamp(20px,.9rem + .6vw,24px)/1.15 var(--font-display);letter-spacing:0}
+.svl-list span{font:400 14.5px/1.4 var(--sans);color:var(--soft)}
+.svl-list em{font-style:normal;justify-self:end;color:var(--gold-d);transition:transform .2s}
+.svl-list a:hover em{transform:translateX(4px)}
+@media(max-width:820px){
+  .svl{padding:var(--space-7) 0}
+  .svl-box{grid-template-columns:1fr;gap:var(--space-5)}
+  .svl h2{max-width:none}
+  .svl-list a{grid-template-columns:34px minmax(0,1fr) 18px;padding:13px 2px}
+  .svl-list b{font-size:19px}
+  .svl-list span{display:none}
+}
+</style>
+<section class="hero hd">
+  <div class="hd-bg" aria-hidden="true"><picture><source media="(max-width:680px), (max-width:1000px) and (orientation:portrait)" srcset="/img/dev/hero_home_m.webp"><img src="/img/dev/hero_home_d.webp" width="2400" height="1340" alt="" fetchpriority="high" decoding="async"></picture></div>
   <div class="wrap">
-    <div class="hero-badge" data-i18n="hero.badge">ESTUCO VENECIANO Y MARMORINO APLICADOS A MANO</div>
-    <a class="hero-tag" href="/es/venetian-plaster/" target="_blank" rel="noopener"><b data-i18n="hero.tag1">Estuco veneciano</b><i data-i18n="hero.tag2">Aplicado a mano</i><svg class="ht-arr" viewBox="0 0 64 70" fill="none" stroke="#F4EEE4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M58 68 C 54 40, 36 18, 8 9"/><path d="M19 3 L 7 8.5 L 15 18"/></svg></a>
-    <h1 data-i18n="hero.h1">Paredes que cambian con la luz.</h1>
-    <p class="hero-sub" data-i18n="hero.sub">Estuco veneciano para hogares en Miami, aplicado a mano por nuestros maestros. Además, diseño de interiores y remodelación con contratistas asociados con licencia y seguro.</p>
+    <div class="hero-badge" data-i18n="hero.badge">M5 STUDIO MIAMI · DESARROLLO INMOBILIARIO</div>
+    <h1 data-i18n="hero.h1">Desarrollo de ciclo completo:<br class='hd-br'> del terreno a las llaves.</h1>
+    <p class="hero-sub" data-i18n="hero.sub">Buscamos el terreno, diseñamos la casa, la construimos con contratistas asociados de Florida con licencia y seguro, y la vendemos o la alquilamos. Para clientes particulares: remodelación, renovación integral y estuco veneciano aplicado a mano.</p>
     <div class="hero-ctas">
-      <a class="btn btn-bone" href="#contact" data-i18n="hero.sample">Visita gratuita con muestras</a>
-      <a class="hero-link" href="/es/venetian-plaster/" target="_blank" rel="noopener" data-i18n="hero.cta2">Ver los acabados</a>
+      <a class="btn btn-bone" href="#contact" data-i18n="hero.talk">Hablemos de su proyecto</a>
+      <a class="hero-link" href="#our-services" data-i18n="hero.svc">Nuestros servicios</a>
     </div>
+    <ol class="hd-steps"><li><i>01</i><b data-i18n="hero.st1">Terreno</b><span data-i18n="hero.st1d">Búsqueda, verificación, compra</span></li><li><i>02</i><b data-i18n="hero.st2">Diseño</b><span data-i18n="hero.st2d">Arquitectura e interiores</span></li><li><i>03</i><b data-i18n="hero.st3">Construcción</b><span data-i18n="hero.st3d">Con contratistas con licencia</span></li><li><i>04</i><b data-i18n="hero.st4">Venta o alquiler</b><span data-i18n="hero.st4d">Una casa terminada, lista para vivir</span></li></ol>
   </div>
+  <div class="hd-cap" data-i18n="hero.cap">Render · townhouses en planificación</div>
   <div class="hero-strip">
-    <div class="wrap"><span data-i18n="hero.strip1">ESTUCO VENECIANO · DISEÑO DE INTERIORES</span><span data-i18n="hero.strip3">INGLÉS · ESPAÑOL · UCRANIANO · RUSO</span></div>
+    <div class="wrap"><span data-i18n="hero.strip1">DESARROLLO · DISEÑO INTERIOR · REMODELACIÓN · ESTUCO VENECIANO</span><span data-i18n="hero.strip3">INGLÉS · ESPAÑOL · UCRANIANO · RUSO</span></div>
+  </div>
+</section>
+
+<section class="svl sec-warm" id="our-services">
+  <div class="wrap svl-box">
+    <div>
+      <div class="label" data-i18n="svl.label">Nuestros servicios</div>
+      <h2 data-i18n="svl.h2">De una pared a una casa nueva.</h2>
+    </div>
+    <ul class="svl-list">
+      <li><a href="#contact"><i>01</i><b data-i18n="svl.n1">Desarrollo inmobiliario</b><span data-i18n="svl.t1">Terreno, diseño, construcción, venta o alquiler</span><em aria-hidden="true">→</em></a></li>
+      <li><a href="/es/condo-renovation/"><i>02</i><b data-i18n="svl.n2">Remodelación de condos y apartamentos</b><span data-i18n="svl.t2">Remodelación completa, del diseño a la entrega</span><em aria-hidden="true">→</em></a></li>
+      <li><a href="/es/home-renovation/"><i>03</i><b data-i18n="svl.n3">Renovación integral de casas</b><span data-i18n="svl.t3">Casas y villas completas, un solo equipo</span><em aria-hidden="true">→</em></a></li>
+      <li><a href="/interior-design/"><i>04</i><b data-i18n="svl.n4">Diseño interior y 3D</b><span data-i18n="svl.t4">Concepto, distribución, visualización 3D</span><em aria-hidden="true">→</em></a></li>
+      <li><a href="/es/venetian-plaster/"><i>05</i><b data-i18n="svl.n5">Estuco veneciano</b><span data-i18n="svl.t5">Aplicado a mano por nuestros maestros</span><em aria-hidden="true">→</em></a></li>
+    </ul>
   </div>
 </section>
 
@@ -1107,7 +1209,6 @@ header,.h-cta,.qz,.xi,.qz-opt,.qz-opt .ic,.qz-form input,.xi-form input,#ldPlan,
 
 <script>
   /* hero preload */
-  (function(){if(matchMedia('(max-width:680px)').matches)return;var i=new Image();i.onload=function(){document.getElementById('heroImg').classList.add('loaded')};i.src='/img/hero_wall.webp'})();
   /* hero video: desktop only, after load, not for reduced motion */
   window.addEventListener('load',function(){var v=document.getElementById('heroVid');if(!v||matchMedia('(max-width:680px)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;v.src='/media/hero_wall.mp4';v.addEventListener('playing',function(){v.classList.add('on')});var p=v.play();if(p&&p.catch)p.catch(function(){})});
 
@@ -1118,11 +1219,11 @@ header,.h-cta,.qz,.xi,.qz-opt,.qz-opt .ic,.qz-form input,.xi-form input,#ldPlan,
     en: {
       "meta.title":"Interior Design & Renovation in Miami | M5 Studio Miami","meta.desc":"Miami interior design studio: renovation coordination, hand-applied Venetian plaster and design. Itemized budget, 1-year written warranty, free site visit.",
       "nav.services":"SERVICES","nav.portfolio":"PORTFOLIO","nav.plaster":"PLASTER","nav.about":"ABOUT","nav.faq":"FAQ","nav.quote":"BOOK A VISIT",
-      "hero.badge":"HAND-APPLIED VENETIAN PLASTER &amp; MARMORINO","hero.tag1":"Venetian plaster","hero.tag2":"Applied by hand",
-      "hero.h1":"Walls that change with the light.","hero.sample":"Book a free sample visit",
-      "hero.sub":"Venetian plaster for Miami homes, applied by hand by our masters. Plus interior design and renovation with licensed &amp; insured partners.",
+      "hero.badge":"M5 STUDIO MIAMI · DEVELOPMENT COMPANY","hero.tag1":"Venetian plaster","hero.tag2":"Applied by hand",
+      "hero.h1":"Full-cycle development,<br class='hd-br'> from land to keys.","hero.talk":"Discuss a project","hero.svc":"Our services","hero.st1":"Land","hero.st1d":"Search, due diligence, purchase","hero.st2":"Design","hero.st2d":"Architecture and interiors","hero.st3":"Construction","hero.st3d":"With licensed contractor partners","hero.st4":"Sale or rental","hero.st4d":"A finished home, ready to live in","hero.cap":"Rendering · townhomes in planning","svl.label":"Our services","svl.h2":"From one wall to a new home.","svl.n1":"Development","svl.t1":"Land, design, construction, sale or rental","svl.n2":"Condo &amp; apartment renovation","svl.t2":"Full renovation, from design to handover","svl.n3":"Home renovation &amp; remodeling","svl.t3":"Whole houses and villas, one team","svl.n4":"Interior design &amp; 3D","svl.t4":"Concept, layouts, photoreal visualization","svl.n5":"Venetian plaster","svl.t5":"Applied by hand by our own masters","hero.sample":"Book a free sample visit",
+      "hero.sub":"We find the land, design the home, build it with licensed &amp; insured Florida contractor partners, and sell it or rent it out. For private clients: renovation, remodeling and hand-applied Venetian plaster.",
       "hero.cta1":"Get a quote","hero.cta2":"See the finishes",
-      "hero.strip1":"VENETIAN PLASTER · INTERIOR DESIGN STUDIO","hero.strip3":"ENGLISH · SPANISH · UKRAINIAN · RUSSIAN",
+      "hero.strip1":"DEVELOPMENT · INTERIOR DESIGN · RENOVATION · VENETIAN PLASTER","hero.strip3":"ENGLISH · SPANISH · UKRAINIAN · RUSSIAN",
       "why.h":"Why designers specify our <b>Venetian plaster</b>","why.t1":"European school","why.b1":"Italian-grade finish on every wall","why.t2":"Own Venetian plaster finishes","why.b2":"50+ finishes · any color · no supplier delays","why.t3":"Matte · pearl · metallic · mirror","why.b3":"One palette, every mood","why.t4":"Walls, ceilings, furniture, doors","why.b4":"One finish across the whole room","why.t5":"Straight onto drywall","why.b5":"No skim coat · a week of prep saved","why.t6":"Washable. Repairable. Warranty.","why.b6":"No callbacks","why.t7":"Free visit, sample & quote","why.b7":"Zero risk to start","why.t8":"Fast. Clean. Condo-ready.","why.b8":"Your schedule holds","stats.label":"Who we are",
       "stats.lead":"200+ villas and homes delivered worldwide. Now in Miami — the same team and the same system, with our own Venetian plaster studio.",
       "stats.u1":"yrs","stats.u2":"yr","stats.s1":"villas &amp; homes delivered worldwide","stats.s2":"sq ft of hand-finished walls","stats.s3":"international property awards","stats.s4":"to an itemized estimate after our visit","stats.u4":"h","form.ok":"Thank you — we received your request and will reply within one business hour (9am–6pm ET).","form.err":"Your request has not been confirmed yet — please try again or message us on WhatsApp: +1 786 407 4441.","svc1.price":"from $6 / sq ft","svc2.price":"from $145 / sq ft","svc3.price":"from $18 / sq ft · projects from $10K","svc4.price":"from $390 / sq ft","svc5.price":"from 4% of budget",
@@ -1188,11 +1289,11 @@ header,.h-cta,.qz,.xi,.qz-opt,.qz-opt .ic,.qz-form input,.xi-form input,#ldPlan,
     es: {
       "meta.title":"Diseño de interiores y remodelación | M5 Studio Miami","meta.desc":"Estudio de diseño de interiores en Miami: remodelación, estuco veneciano aplicado a mano y diseño. Presupuesto detallado y garantía escrita de 1 año.",
       "nav.services":"SERVICIOS","nav.portfolio":"PROYECTOS","nav.plaster":"ESTUCO","nav.about":"NOSOTROS","nav.faq":"PREGUNTAS","nav.quote":"AGENDAR VISITA",
-      "hero.badge":"ESTUCO VENECIANO Y MARMORINO APLICADOS A MANO","hero.tag1":"Estuco veneciano","hero.tag2":"Aplicado a mano",
-      "hero.h1":"Paredes que cambian con la luz.","hero.sample":"Visita gratuita con muestras",
-      "hero.sub":"Estuco veneciano para hogares en Miami, aplicado a mano por nuestros maestros. Además, diseño de interiores y remodelación con contratistas asociados con licencia y seguro.",
+      "hero.badge":"M5 STUDIO MIAMI · DESARROLLO INMOBILIARIO","hero.tag1":"Estuco veneciano","hero.tag2":"Aplicado a mano",
+      "hero.h1":"Desarrollo de ciclo completo:<br class='hd-br'> del terreno a las llaves.","hero.talk":"Hablemos de su proyecto","hero.svc":"Nuestros servicios","hero.st1":"Terreno","hero.st1d":"Búsqueda, verificación, compra","hero.st2":"Diseño","hero.st2d":"Arquitectura e interiores","hero.st3":"Construcción","hero.st3d":"Con contratistas con licencia","hero.st4":"Venta o alquiler","hero.st4d":"Una casa terminada, lista para vivir","hero.cap":"Render · townhouses en planificación","svl.label":"Nuestros servicios","svl.h2":"De una pared a una casa nueva.","svl.n1":"Desarrollo inmobiliario","svl.t1":"Terreno, diseño, construcción, venta o alquiler","svl.n2":"Remodelación de condos y apartamentos","svl.t2":"Remodelación completa, del diseño a la entrega","svl.n3":"Renovación integral de casas","svl.t3":"Casas y villas completas, un solo equipo","svl.n4":"Diseño interior y 3D","svl.t4":"Concepto, distribución, visualización 3D","svl.n5":"Estuco veneciano","svl.t5":"Aplicado a mano por nuestros maestros","hero.sample":"Visita gratuita con muestras",
+      "hero.sub":"Buscamos el terreno, diseñamos la casa, la construimos con contratistas asociados de Florida con licencia y seguro, y la vendemos o la alquilamos. Para clientes particulares: remodelación, renovación integral y estuco veneciano aplicado a mano.",
       "hero.cta1":"Solicitar presupuesto","hero.cta2":"Ver los acabados",
-      "hero.strip1":"ESTUCO VENECIANO · DISEÑO DE INTERIORES","hero.strip3":"INGLÉS · ESPAÑOL · UCRANIANO · RUSO",
+      "hero.strip1":"DESARROLLO · DISEÑO INTERIOR · REMODELACIÓN · ESTUCO VENECIANO","hero.strip3":"INGLÉS · ESPAÑOL · UCRANIANO · RUSO",
       "why.h":"Por qué los diseñadores eligen nuestro <b>estuco veneciano</b>","why.t1":"Escuela europea","why.b1":"Acabado de nivel italiano en cada pared","why.t2":"Acabados de estuco veneciano propios","why.b2":"Más de 50 acabados · cualquier color · sin esperas por proveedores","why.t3":"Mate · perla · metálico · espejo","why.b3":"Una paleta para cada ambiente","why.t4":"Paredes, techos, muebles, puertas","why.b4":"Un mismo acabado en todo el espacio","why.t5":"Directo sobre drywall","why.b5":"Sin capa de nivelación · se ahorra una semana de preparación","why.t6":"Lavable. Reparable. Con garantía.","why.b6":"Sin visitas de corrección","why.t7":"Visita, muestra y presupuesto gratuitos","why.b7":"Sin riesgo para empezar","why.t8":"Rápido. Limpio. Listo para condominios.","why.b8":"Su calendario se cumple","stats.label":"Quiénes somos",
       "stats.lead":"Más de 200 villas y casas entregadas en todo el mundo. Ahora en Miami: el mismo equipo y el mismo sistema, con nuestro propio estudio de estuco veneciano.",
       "stats.u1":"años","stats.u2":"año","stats.s1":"villas y casas entregadas en el mundo","stats.s2":"pies cuadrados de paredes acabadas a mano","stats.s3":"premios inmobiliarios internacionales","stats.s4":"para recibir su presupuesto detallado tras la visita","stats.u4":"h","form.ok":"Gracias, recibimos su solicitud y responderemos en una hora hábil (9 a. m.–6 p. m. ET).","form.err":"Su solicitud aún no se ha confirmado. Inténtelo de nuevo o escríbanos por WhatsApp: +1 786 407 4441.","svc1.price":"desde $6 por pie cuadrado","svc2.price":"desde $145 por pie cuadrado","svc3.price":"desde $18 por pie cuadrado · proyectos desde $10K","svc4.price":"desde $390 por pie cuadrado","svc5.price":"desde 4% del presupuesto",
@@ -1258,11 +1359,11 @@ header,.h-cta,.qz,.xi,.qz-opt,.qz-opt .ic,.qz-form input,.xi-form input,#ldPlan,
     uk: {
       "meta.title":"Дизайн інтер'єру та ремонт у Маямі | M5 Studio Miami","meta.desc":"Студія дизайну інтер'єру в Маямі: координація ремонту, венеціанська штукатурка ручної роботи та дизайн. Детальний кошторис, письмова гарантія 1 рік.",
       "nav.services":"ПОСЛУГИ","nav.portfolio":"ПОРТФОЛІО","nav.plaster":"ШТУКАТУРКА","nav.about":"ПРО НАС","nav.faq":"FAQ","nav.quote":"ЗАПИСАТИСЯ",
-      "hero.badge":"ВЕНЕЦІЙСЬКА ШТУКАТУРКА Й МАРМОРИНО ВРУЧНУ","hero.tag1":"Венеційська штукатурка","hero.tag2":"Наносимо вручну",
-      "hero.h1":"Стіни, що змінюються разом зі світлом.","hero.sample":"Безкоштовний виїзд зі зразками",
-      "hero.sub":"Венеційська штукатурка для осель у Маямі — наносять вручну наші майстри. А також дизайн інтер'єру й ремонт з ліцензованими та застрахованими партнерами.",
+      "hero.badge":"M5 STUDIO MIAMI · ДЕВЕЛОПЕРСЬКА КОМПАНІЯ","hero.tag1":"Венеційська штукатурка","hero.tag2":"Наносимо вручну",
+      "hero.h1":"Девелопмент повного циклу:<br class='hd-br'> від землі до ключів.","hero.talk":"Обговорити проєкт","hero.svc":"Наші послуги","hero.st1":"Земля","hero.st1d":"Пошук, перевірка, купівля","hero.st2":"Проєкт","hero.st2d":"Архітектура та інтер'єри","hero.st3":"Будівництво","hero.st3d":"З ліцензованими підрядниками","hero.st4":"Продаж або оренда","hero.st4d":"Готовий будинок під ключ","hero.cap":"Візуалізація · таунхауси на етапі проєктування","svl.label":"Наші послуги","svl.h2":"Від однієї стіни до нового будинку.","svl.n1":"Девелопмент","svl.t1":"Земля, проєкт, будівництво, продаж або оренда","svl.n2":"Ремонт квартир і кондо","svl.t2":"Повний ремонт: від проєкту до здачі","svl.n3":"Реконструкція та ремонт будинків","svl.t3":"Будинки й вілли цілком, одна команда","svl.n4":"Дизайн інтер'єру та 3D","svl.t4":"Концепція, планування, 3D-візуалізація","svl.n5":"Венеційська штукатурка","svl.t5":"Наносять вручну наші майстри","hero.sample":"Безкоштовний виїзд зі зразками",
+      "hero.sub":"Знаходимо землю, проєктуємо будинок, будуємо з ліцензованими та застрахованими підрядниками Флориди, продаємо або здаємо в оренду. Для приватних клієнтів: ремонт, реконструкція та венеційська штукатурка ручної роботи.",
       "hero.cta1":"Отримати кошторис","hero.cta2":"Дивитися фактури",
-      "hero.strip1":"ВЕНЕЦІЙСЬКА ШТУКАТУРКА · СТУДІЯ ДИЗАЙНУ","hero.strip3":"АНГЛІЙСЬКА · ІСПАНСЬКА · УКРАЇНСЬКА · РОСІЙСЬКА",
+      "hero.strip1":"ДЕВЕЛОПМЕНТ · ДИЗАЙН ІНТЕР'ЄРУ · РЕМОНТ · ВЕНЕЦІЙСЬКА ШТУКАТУРКА","hero.strip3":"АНГЛІЙСЬКА · ІСПАНСЬКА · УКРАЇНСЬКА · РОСІЙСЬКА",
       "why.h":"Чому дизайнери обирають нашу <b>венеційську штукатурку</b>","why.t1":"Європейська школа","why.b1":"Італійський рівень оздоблення на кожній стіні","why.t2":"Власні фактури венеційської штукатурки","why.b2":"50+ фактур · будь-який колір · без затримок постачальника","why.t3":"Матове · перламутр · метал · дзеркало","why.b3":"Одна палітра, будь-який настрій","why.t4":"Стіни, стелі, меблі, двері","why.b4":"Одне покриття на всю кімнату","why.t5":"Одразу на гіпсокартон","why.b5":"Без шпаклювання · тиждень підготовки заощаджено","why.t6":"Миється. Ремонтується. Гарантія.","why.b6":"Без повторних викликів","why.t7":"Безкоштовний виїзд, зразок і кошторис","why.b7":"Нуль ризику на старті","why.t8":"Швидко. Чисто. Підходить для кондо.","why.b8":"Ваш графік витримано","stats.label":"Хто ми",
       "stats.lead":"Понад 200 вілл і будинків, зданих по всьому світу. Тепер у Маямі — та сама команда й та сама система, із власною студією венеціанської штукатурки.",
       "stats.u1":"роки","stats.u2":"рік","stats.s1":"вілл і будинків по всьому світу","stats.s2":"sq ft стін, зроблених вручну","stats.s3":"міжнародні нагороди в нерухомості","stats.s4":"до детального кошторису після виїзду","stats.u4":"год","form.ok":"Дякуємо — ми отримали вашу заявку і відповімо протягом робочої години (9:00–18:00 ET).","form.err":"Заявку ще не підтверджено — спробуйте ще раз або напишіть у WhatsApp: +1 786 407 4441.","svc1.price":"від $6 / sq ft","svc2.price":"від $145 / sq ft","svc3.price":"від $18 / sq ft · проєкти від $10K","svc4.price":"від $390 / sq ft","svc5.price":"від 4% бюджету",
@@ -1327,8 +1428,8 @@ header,.h-cta,.qz,.xi,.qz-opt,.qz-opt .ic,.qz-form input,.xi-form input,#ldPlan,
     },
     "ru": {
       "meta.title":"Дизайн интерьера и ремонт в Майами | M5 Studio Miami","meta.desc":"Студия дизайна интерьеров в Майами: координация ремонта, венецианская штукатурка ручной работы и дизайн. Детальная смета, письменная гарантия 1 год.","nav.services":"УСЛУГИ","nav.portfolio":"ПОРТФОЛИО","nav.plaster":"ШТУКАТУРКА","nav.about":"О НАС",
-      "nav.faq":"FAQ","nav.quote":"ЗАПИСАТЬСЯ","hero.badge":"ВЕНЕЦИАНСКАЯ ШТУКАТУРКА И МАРМОРИНО ВРУЧНУЮ","hero.tag1":"Венецианская штукатурка","hero.tag2":"Наносим вручную","hero.h1":"Стены, которые меняются вместе со светом.","hero.sample":"Бесплатный выезд с образцами","hero.sub":"Венецианская штукатурка для домов в Майами — наносят вручную наши мастера. А также дизайн интерьера и ремонт с лицензированными и застрахованными партнёрами.",
-      "hero.cta1":"Рассчитать проект","hero.cta2":"Смотреть фактуры","hero.strip1":"ВЕНЕЦИАНСКАЯ ШТУКАТУРКА · СТУДИЯ ДИЗАЙНА","hero.strip3":"АНГЛИЙСКИЙ · ИСПАНСКИЙ · УКРАИНСКИЙ · РУССКИЙ",
+      "nav.faq":"FAQ","nav.quote":"ЗАПИСАТЬСЯ","hero.badge":"M5 STUDIO MIAMI · ДЕВЕЛОПЕРСКАЯ КОМПАНИЯ","hero.tag1":"Венецианская штукатурка","hero.tag2":"Наносим вручную","hero.h1":"Девелопмент полного цикла:<br class='hd-br'> от земли до ключей.","hero.talk":"Обсудить проект","hero.svc":"Наши услуги","hero.st1":"Земля","hero.st1d":"Поиск, проверка, покупка","hero.st2":"Проект","hero.st2d":"Архитектура и интерьеры","hero.st3":"Строительство","hero.st3d":"С лицензированными подрядчиками","hero.st4":"Продажа или аренда","hero.st4d":"Готовый дом под ключ","hero.cap":"Визуализация · таунхаусы в проектировании","svl.label":"Наши услуги","svl.h2":"От одной стены до нового дома.","svl.n1":"Девелопмент","svl.t1":"Земля, проект, стройка, продажа или аренда","svl.n2":"Ремонт квартир и кондо","svl.t2":"Полный ремонт: от проекта до сдачи","svl.n3":"Реконструкция и ремонт домов","svl.t3":"Дома и виллы целиком, одна команда","svl.n4":"Дизайн интерьера и 3D","svl.t4":"Концепция, планировки, 3D-визуализация","svl.n5":"Венецианская штукатурка","svl.t5":"Наносят вручную наши мастера","hero.sample":"Бесплатный выезд с образцами","hero.sub":"Находим землю, проектируем дом, строим с лицензированными и застрахованными подрядчиками Флориды, продаём или сдаём в аренду. Для частных клиентов: ремонт, реконструкция и венецианская штукатурка ручной работы.",
+      "hero.cta1":"Рассчитать проект","hero.cta2":"Смотреть фактуры","hero.strip1":"ДЕВЕЛОПМЕНТ · ДИЗАЙН ИНТЕРЬЕРА · РЕМОНТ · ВЕНЕЦИАНСКАЯ ШТУКАТУРКА","hero.strip3":"АНГЛИЙСКИЙ · ИСПАНСКИЙ · УКРАИНСКИЙ · РУССКИЙ",
       "why.h":"Почему дизайнеры выбирают нашу <b>венецианскую штукатурку</b>","why.t1":"Европейская школа","why.b1":"Итальянский уровень отделки на каждой стене","why.t2":"Собственные фактуры венецианской штукатурки","why.b2":"50+ фактур · любой цвет · без задержек поставщика","why.t3":"Матовое · перламутр · металлик · зеркало","why.b3":"Одна палитра, любое настроение","why.t4":"Стены, потолки, мебель, двери","why.b4":"Одно покрытие на всю комнату","why.t5":"Сразу на гипсокартон","why.b5":"Без шпаклёвки · неделя подготовки сэкономлена","why.t6":"Моется. Ремонтируется. Гарантия.","why.b6":"Без повторных вызовов","why.t7":"Бесплатный выезд, образец и смета","why.b7":"Ноль риска на старте","why.t8":"Быстро. Чисто. Подходит для кондо.","why.b8":"Ваш график соблюдён","stats.label":"Кто мы","stats.lead":"Более 200 вилл и домов, сданных по всему миру. Теперь в Майами — та же команда и та же система, с собственной студией венецианской штукатурки.","stats.u1":"года","stats.u2":"год","stats.s1":"вилл и домов по всему миру","stats.s2":"sq ft стен, сделанных вручную",
       "stats.s3":"международные награды в недвижимости","stats.s4":"до подробной сметы после выезда","stats.u4":"ч","form.ok":"Спасибо — мы получили вашу заявку и ответим в течение рабочего часа (9:00–18:00 ET).","form.err":"Заявка пока не подтверждена — попробуйте ещё раз или напишите в WhatsApp: +1 786 407 4441.","svc1.price":"от $6 / sq ft","svc2.price":"от $145 / sq ft",
       "svc3.price":"от $18 / sq ft · проекты от $10K","svc4.price":"от $390 / sq ft","svc5.price":"от 4% бюджета","svc.label":"Услуги M5","svc.h2":"Что мы делаем",
