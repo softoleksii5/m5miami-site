@@ -425,8 +425,8 @@ function renderHub_(){
       '<button class="cbtn" onclick="sendFb()">Send to the founders</button>'+
       '<div class="okmsg" id="fbOk">'+(DEMO?'Demo mode — in your real hub this lands on the founders’ desk instantly.':'Thank you! Your feedback just landed on the founders’ desk. We read every word.')+'</div>'+
       gRev, false)+
-    acc('talk','📞','Talk to us directly','Vlad (co-founder) · '+esc(C.pm)+' (Director)',
-      '<div class="fdrs"><img src="/img/portrait-1_t.webp" alt=""><div><b>Vlad</b><span>Co-founder · M5</span></div><a href="mailto:hello@m5miami.com">Email</a></div>'+
+    acc('talk','📞','Talk to us directly','Vlad (founder) · '+esc(C.pm)+' (Director)',
+      '<div class="fdrs"><img src="/img/portrait-1_t.webp" alt=""><div><b>Vlad</b><span>Founder · M5</span></div><a href="mailto:hello@m5miami.com">Email</a></div>'+
       '<div class="fdrs"><img src="/img/portrait-2_t.webp" alt=""><div><b>Vadym</b><span>Director · runs your project</span></div><a target="_blank" rel="noopener" href="https://wa.me/'+C.pmPhone+'">WhatsApp</a></div>', false)+
   '</div>'+
   '<footer>M5 · Interior Design · Miami</footer>'+
