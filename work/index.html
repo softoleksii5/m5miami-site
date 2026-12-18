@@ -108,6 +108,13 @@ body.menu-open header{z-index:calc(var(--z-menu) + 1)}
   @media(max-width:900px){.h-tel{display:none}}
 </style>
 <script defer src="/analytics.js"></script>
+<style id="-tabs">
+.w-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 4px}
+.w-tabs a{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;border:1px solid rgba(20,18,15,.22);border-radius:999px;color:inherit;text-decoration:none}
+.w-tabs a[aria-current="true"]{background:var(--ink,#14120f);color:var(--bone,#f4efe6);border-color:var(--ink,#14120f)}
+.w-hide{display:none!important}
+@media(max-width:600px){.w-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.w-tabs a{white-space:nowrap}}
+</style>
 </head>
 <body>
 <header>
@@ -138,6 +145,7 @@ body.menu-open header{z-index:calc(var(--z-menu) + 1)}
 </section>
 
 <div class="wrap">
+  <nav class="w-tabs" aria-label="Filter projects"><a href="/work/" data-type="all" aria-current="true">All work</a><a href="/work/?type=villas" data-type="villas" aria-current="false">Villas &amp; homes</a><a href="/work/?type=apartments" data-type="apartments" aria-current="false">Apartments</a><a href="/work/?type=plaster" data-type="plaster" aria-current="false">Venetian plaster</a></nav>
   <section class="wsec" id="villas"><div class="label">01 · Villas</div><h2>Villas &amp; homes</h2><p class="sub">Design, interiors and coordination through to handover. Open a project for the full story, numbers and photos. How we work: <a href="/home-renovation/" style="text-decoration:underline">full home renovation</a>.</p></section>
   <div class="grid">
     <a class="card wide-t" href="/projects/villa-white-courtyard-spiral-stair.html"><img src="/img/w_villa-spiral.webp" srcset="/img/w_villa-spiral-t.webp 900w, /img/w_villa-spiral.webp 2000w" sizes="(max-width:600px) 100vw, 66vw" width="2000" height="1333" alt="Double-height living room with a sculpted white spiral stair" fetchpriority="high" decoding="async"><span class="tag">VILLA</span><div class="cap"><h3>White courtyard villa</h3><div class="m"><span>3 BEDROOMS</span><span>COURTYARD POOL</span></div><span class="go">View project &#8594;</span></div></a>
@@ -191,6 +199,24 @@ body.menu-open header{z-index:calc(var(--z-menu) + 1)}
   nav.addEventListener('click', function(e){ if(e.target.closest('a')) set(false); });
   document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !nav.hidden) set(false); });
   matchMedia('(min-width:901px)').addEventListener('change', function(m){ if(m.matches && !nav.hidden) set(false); });
+})();
+</script>
+<script id="-tabs-js">
+(function(){
+  var tabs=document.querySelector('.w-tabs'); if(!tabs) return;
+  var groups={}; ['villas','apartments','plaster'].forEach(function(id){
+    var sec=document.getElementById(id); if(!sec) return; var g=[sec], n=sec.nextElementSibling;
+    while(n&&!(n.classList&&n.classList.contains('wsec'))){ g.push(n); n=n.nextElementSibling; }
+    groups[id]=g; });
+  function set(t,push){
+    if(!groups[t]) t='all';
+    Object.keys(groups).forEach(function(id){ groups[id].forEach(function(el){ el.classList.toggle('w-hide', t!=='all'&&id!==t); }); });
+    [].forEach.call(tabs.querySelectorAll('a'),function(a){ a.setAttribute('aria-current',a.getAttribute('data-type')===t?'true':'false'); });
+    if(push){ try{ var u=new URL(location.href); if(t==='all') u.searchParams.delete('type'); else u.searchParams.set('type',t); history.replaceState(history.state,'',u.pathname+u.search); }catch(e){} }
+  }
+  tabs.addEventListener('click',function(e){ var a=e.target.closest('a[data-type]'); if(!a) return; e.preventDefault(); set(a.getAttribute('data-type'),true); });
+  var t='all'; try{ t=new URL(location.href).searchParams.get('type')||'all'; }catch(e){}
+  set(t,false);
 })();
 </script>
 </body>

@@ -184,3 +184,24 @@
     a.target='_blank';a.rel='noopener';
   },true);
 })();
+
+/* d5-hdr · 18.12.2026: шапка прячется при скролле вниз и возвращается при скролле вверх (идея с сайта-образца).
+   Не прячем: вверху страницы, при открытом меню, при фокусе внутри шапки. */
+(function(){
+  try{
+    var h=document.querySelector('body > header')||document.querySelector('header'); if(!h||!window.requestAnimationFrame) return;
+    if(getComputedStyle(h).position!=='fixed') return;
+    var st=document.createElement('style');
+    st.textContent='header.m5-hdr-show{transition:translate .32s ease,padding .3s ease,background .3s ease,box-shadow .3s ease,width .3s ease}header.m5-hdr-hide{translate:0 calc(-100% - 40px)}';
+    document.head.appendChild(st); h.classList.add('m5-hdr-show');
+    var last=window.pageYOffset||0, ticking=false;
+    function upd(){
+      ticking=false; var y=window.pageYOffset||0, menu=document.querySelector('.menu-btn[aria-expanded="true"]');
+      if(y<120||menu||h.contains(document.activeElement)) h.classList.remove('m5-hdr-hide');
+      else if(y>last+6) h.classList.add('m5-hdr-hide');
+      else if(y<last-6) h.classList.remove('m5-hdr-hide');
+      last=y;
+    }
+    window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(upd); } },{passive:true});
+  }catch(e){}
+})();
