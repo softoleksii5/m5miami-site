@@ -721,6 +721,19 @@ header,.h-cta,.qz,.xi,.qz-opt,.qz-opt .ic,.qz-form input,.xi-form input,#ldPlan,
   @media(prefers-reduced-motion:reduce){.hero-seq{height:auto}.hero-seq .hero{position:relative;height:auto;min-height:100vh}.hs-layer:not(.l4){display:none}.hs-layer.l4{opacity:1}.hs-rail,.hs-cap span:not(.on){display:none}}
 </style>
 <script defer src="/analytics.js"></script>
+<style id="tv-css">
+  .tm-photo{position:relative}
+  .tm-play{position:absolute;left:14px;bottom:14px;width:52px;height:52px;border-radius:50%;border:1px solid rgba(244,238,228,.5);background:rgba(20,18,15,.72);color:#F4EEE4;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .2s,background .2s;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .tm-play:hover{background:var(--gold-d);transform:scale(1.06)}
+  .tm-play svg{margin-left:3px}
+  .tv-ov{position:fixed;inset:0;z-index:98;background:rgba(15,13,10,.86);display:none}
+  .tv-ov.on{display:block}
+  .tv{position:fixed;z-index:99;left:50%;top:50%;transform:translate(-50%,-50%);display:none;flex-direction:column;align-items:center;gap:14px;width:min(380px,88vw)}
+  .tv.on{display:flex}
+  .tv video{display:block;max-width:100%;max-height:70vh;aspect-ratio:9/16;background:#000}
+  .tv-x{align-self:flex-end;width:44px;height:44px;border:0;background:none;color:#F4EEE4;font-size:20px;cursor:pointer}
+  .tv .btn{width:100%}
+</style>
 </head>
 <body>
 
@@ -1116,9 +1129,9 @@ header,.h-cta,.qz,.xi,.qz-opt,.qz-opt .ic,.qz-form input,.xi-form input,#ldPlan,
     <div class="label team-c" style="margin-top:80px" data-i18n="about.plabel">The people behind M5</div>
     <h2 class="team-c" data-i18n="about.ph2">The team behind every project</h2>
     <div class="team-grid team-2 team-3">
-      <div class="tm"><div class="tm-photo" data-bg="/img/team_vlad.webp"></div><div class="tm-info"><b data-i18n="team1.b">Vlad</b><span data-i18n="team1.s">Founder</span></div></div>
-      <div class="tm"><div class="tm-photo" data-bg="/img/team_vadim.webp"></div><div class="tm-info"><b data-i18n="team2.b">Vadim</b><span data-i18n="team2.s">Director of production</span></div></div>
-      <div class="tm"><div class="tm-photo" data-bg="/img/team_marco.webp"></div><div class="tm-info"><b data-i18n="teamai.b">Marco</b><span data-i18n="teamai.s">Chief AI Ambassador</span><a class="tm-ig" href="https://instagram.com/marcosaysno" target="_blank" rel="noopener" aria-label="Marco on Instagram: @marcosaysno"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>@marcosaysno</a></div></div>
+      <div class="tm"><div class="tm-photo" data-bg="/img/team_vlad.webp"><button type="button" class="tm-play" onclick="openTv('vlad')" aria-label="Watch a short video: Vlad at the lot"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></div><div class="tm-info"><b data-i18n="team1.b">Vlad</b><span data-i18n="team1.s">Founder</span></div></div>
+      <div class="tm"><div class="tm-photo" data-bg="/img/team_vadim.webp"><button type="button" class="tm-play" onclick="openTv('vadim')" aria-label="Watch a short video: Vadim on Venetian plaster"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></div><div class="tm-info"><b data-i18n="team2.b">Vadim</b><span data-i18n="team2.s">Director of production</span></div></div>
+      <div class="tm"><div class="tm-photo" data-bg="/img/team_marco.webp"><button type="button" class="tm-play" onclick="openTv('marco')" aria-label="Watch a short video: Marco at the lot"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></div><div class="tm-info"><b data-i18n="teamai.b">Marco</b><span data-i18n="teamai.s">Chief AI Ambassador</span><a class="tm-ig" href="https://instagram.com/marcosaysno" target="_blank" rel="noopener" aria-label="Marco on Instagram: @marcosaysno"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>@marcosaysno</a></div></div>
     </div>
   </div>
 </section>
@@ -2039,6 +2052,27 @@ document.addEventListener('click',function(e){
   window.addEventListener('load',function(){measure();onScroll()});
   requestAnimationFrame(upd);
 })();
+</script>
+<div class="tv-ov" id="tvOv" onclick="closeTv()"></div>
+<div class="tv" id="tvBox" role="dialog" aria-modal="true" aria-label="Video">
+  <button class="tv-x" onclick="closeTv()" aria-label="Close">✕</button>
+  <video id="tvVideo" playsinline controls preload="none"></video>
+  <a class="btn btn-bone" id="tvCta" href="#" onclick="return tvCta()"></a>
+</div>
+<script>
+/* ролики на карточках команды (17.12.2026): сайт-версии с музыкой, кнопка ведёт на форму Co-development */
+var TV={vlad:'/media/site/vlad_lot',marco:'/media/site/marco_lot',vadim:'/media/site/vadim_plaster'};
+/* Вадим: кнопка под роликом открывает окно заявки на венецианку, у Влада и Marco — форму Co-development */
+var TV_PL={en:'Order Venetian plaster →',es:'Pedir estuco veneciano →',uk:'Замовити венеціанську штукатурку →',ru:'Заказать венецианскую штукатурку →'},TV_K='';
+function openTv(k){TV_K=k;var v=document.getElementById('tvVideo');v.poster=TV[k]+'.webp';v.src=TV[k]+'.mp4';
+  document.getElementById('tvCta').textContent=k==='vadim'?(TV_PL[qzLang()]||TV_PL.en):(QZL[qzLang()]||QZL.en).cdGo;
+  document.getElementById('tvOv').classList.add('on');document.getElementById('tvBox').classList.add('on');document.body.style.overflow='hidden';
+  var p=v.play();if(p&&p.catch)p.catch(function(){});
+  if(window.m5track)m5track('team_video_open',{who:k});return false;}
+function closeTv(){var v=document.getElementById('tvVideo');try{v.pause()}catch(e){}v.removeAttribute('src');v.load();
+  document.getElementById('tvOv').classList.remove('on');document.getElementById('tvBox').classList.remove('on');document.body.style.overflow='';}
+function tvCta(){closeTv();if(TV_K==='vadim'){openLead('team-video','plaster');return false;}openQuiz('team-video');qzPick(4);return false;}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('tvBox').classList.contains('on'))closeTv()});
 </script>
 </body>
 </html>
