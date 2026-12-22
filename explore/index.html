@@ -10,7 +10,8 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/cormorant-garamond-latin.woff2" crossorigin>
-<link rel="preload" as="image" href="img/ext_dusk.webp" type="image/webp">
+<link rel="preload" as="image" href="img/ext_dusk.webp" type="image/webp" media="(orientation:landscape), (min-width:901px)">
+<link rel="preload" as="image" href="img/ext_dusk_m.webp" type="image/webp" media="(orientation:portrait) and (max-width:900px)">
 <link rel="stylesheet" href="/tokens.css">
 <script defer src="/analytics.js"></script>
 <style>
@@ -142,9 +143,11 @@ img{display:block}
   .nav{width:36px;height:36px;margin-top:-18px}
 }
 @media (orientation:portrait) and (max-width:900px){
-  .zone.a i{left:auto;right:5%;transform:translateY(-50%)}
-  .zone.b i{left:5%;transform:translateY(-50%)}
-  .shade{background:linear-gradient(180deg,rgba(14,13,11,.5) 0%,rgba(14,13,11,0) 20%,rgba(14,13,11,0) 48%,rgba(14,13,11,.86) 82%,rgba(14,13,11,.94) 100%)}
+  .view.ext{--ft:min(0px,calc(40cqh - 88.9cqw))}
+  .frame{left:0;top:var(--ft);width:100cqw;aspect-ratio:1170/2096;transform:none}
+  .zone.a{left:2.5%;top:38.6%;width:47%;height:22.6%}
+  .zone.b{left:50.5%;top:38.6%;width:47%;height:22.6%}
+  .shade{inset:auto;left:0;top:calc(var(--ft) * -1);width:100cqw;height:100cqh;background:linear-gradient(180deg,rgba(14,13,11,.5) 0%,rgba(14,13,11,0) 18%,rgba(14,13,11,0) 56%,rgba(14,13,11,.84) 80%,rgba(14,13,11,.94) 100%)}
 }
 @media (prefers-reduced-motion:reduce){
   .view,.card,.modal{transition:none}
@@ -171,8 +174,8 @@ img{display:block}
 
     <section class="view ext on" data-name="ext" aria-label="Exterior">
       <div class="frame">
-        <picture><source srcset="img/ext_day.webp" type="image/webp"><img src="img/ext_day.webp" alt="Two mirrored modern townhomes with white frames, wood cladding and concrete walls, street view by day" width="2000" height="1116"></picture>
-        <picture><source srcset="img/ext_dusk.webp" type="image/webp"><img class="dusk" id="dusk" src="img/ext_dusk.webp" alt="" width="2000" height="1116"></picture>
+        <picture><source media="(orientation:portrait) and (max-width:900px)" srcset="img/ext_day_m.webp" type="image/webp"><source media="(orientation:portrait) and (max-width:900px)" srcset="img/ext_day_m.webp"><source srcset="img/ext_day.webp" type="image/webp"><img src="img/ext_day.webp" alt="Two mirrored modern townhomes with white frames, wood cladding and concrete walls, street view by day" width="2000" height="1116"></picture>
+        <picture><source media="(orientation:portrait) and (max-width:900px)" srcset="img/ext_dusk_m.webp" type="image/webp"><source media="(orientation:portrait) and (max-width:900px)" srcset="img/ext_dusk_m.webp"><source srcset="img/ext_dusk.webp" type="image/webp"><img class="dusk" id="dusk" src="img/ext_dusk.webp" alt="" width="2000" height="1116"></picture>
         <div class="shade"></div>
         <button class="zone a" data-res="A" data-go="ground" aria-label="Open Residence A, the left townhome"><i>Residence A</i></button>
         <button class="zone b" data-res="B" data-go="ground" aria-label="Open Residence B, the right townhome"><i>Residence B</i></button>
