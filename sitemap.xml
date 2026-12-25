@@ -458,4 +458,18 @@
     <loc>https://m5miami.com/development/</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
+  <url>
+    <loc>https://m5miami.com/guides/renovate-condo-from-abroad-miami/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m5miami.com/guides/renovate-condo-from-abroad-miami/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://m5miami.com/es/guides/renovate-condo-from-abroad-miami/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m5miami.com/guides/renovate-condo-from-abroad-miami/"/>
+  </url>
+  <url>
+    <loc>https://m5miami.com/es/guides/renovate-condo-from-abroad-miami/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m5miami.com/guides/renovate-condo-from-abroad-miami/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://m5miami.com/es/guides/renovate-condo-from-abroad-miami/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m5miami.com/guides/renovate-condo-from-abroad-miami/"/>
+  </url>
 </urlset>

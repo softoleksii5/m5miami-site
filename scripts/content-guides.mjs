@@ -53,7 +53,7 @@ export const guideCondoEn = {
       <li>The schedule fits the building&#x27;s work hours and elevator windows.</li>
       <li>You can see the contractor&#x27;s license and insurance certificates.</li>
       </ul>
-      <p>Ready to plan? Read about <a href="/condo-renovation/">condo and apartment renovation with M5</a>, or book a free site visit.</p>` },
+      <p>Renovating from abroad or up north? See <a href="/guides/renovate-condo-from-abroad-miami/">how to renovate a Miami condo from far away</a>. Ready to plan? Read about <a href="/condo-renovation/">condo and apartment renovation with M5</a>, or book a free site visit.</p>` },
   ],
   faq: [
     { q: 'Do I need my association\'s approval for a kitchen remodel?', a: 'In most buildings, yes, if the work goes beyond cosmetic changes. Kitchens often involve plumbing, electrical and ventilation, so check your building\'s rules and submit the plans before you start.' },
